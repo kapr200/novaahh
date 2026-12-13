@@ -6,7 +6,7 @@
     <title>Trénink na zápočet | Podniková ekonomika 1</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- KaTeX pro krásné zobrazení matematických vzorců -->
+    <!-- KaTeX pro zobrazení matematických vzorců -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
@@ -42,10 +42,10 @@
             scrollbar-width: none;
         }
         /* Odstranění šipek u number inputů */
-        input[type=number]::-webkit-inner-spin-button, 
-        input[type=number]::-webkit-outer-spin-button { 
-            -webkit-appearance: none; 
-            margin: 0; 
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
         input[type=number] {
             -moz-appearance: textfield;
@@ -68,7 +68,7 @@
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="toggleFormulasModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-sm transition flex items-center gap-2">
+                <button type="button" onclick="toggleFormulasModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-sm transition flex items-center gap-2">
                     <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
                     <span>Tahák & Vzorce</span>
                 </button>
@@ -78,13 +78,13 @@
         <!-- Hlavní přepínač režimů (Cvičné příklady / Rozřazovací tabulky / Teorie) -->
         <div class="bg-slate-900 border-t border-slate-800/80">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar">
-                <button onclick="switchMode('examples')" id="tab-examples" class="mode-tab px-4 py-3 text-sm font-semibold border-b-2 border-indigo-500 text-indigo-400 whitespace-nowrap transition flex items-center gap-2">
+                <button type="button" onclick="switchMode('examples')" id="tab-examples" class="mode-tab px-4 py-3 text-sm font-semibold border-b-2 border-indigo-500 text-indigo-400 whitespace-nowrap transition flex items-center gap-2">
                     <span>🧮 Početní příklady (jako v PDF)</span>
                 </button>
-                <button onclick="switchMode('tables')" id="tab-tables" class="mode-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition flex items-center gap-2">
+                <button type="button" onclick="switchMode('tables')" id="tab-tables" class="mode-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition flex items-center gap-2">
                     <span>📊 Rozřazovací tabulky (Rozvaha, Změny, Náklady)</span>
                 </button>
-                <button onclick="switchMode('theory')" id="tab-theory" class="mode-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition flex items-center gap-2">
+                <button type="button" onclick="switchMode('theory')" id="tab-theory" class="mode-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition flex items-center gap-2">
                     <span>🧠 Teoretické otázky ze cvičení</span>
                 </button>
             </div>
@@ -118,10 +118,10 @@
                         <h2 id="ex-title" class="text-lg sm:text-xl font-bold text-white mt-1.5">Název příkladu</h2>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="fillExampleSolution()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                        <button type="button" onclick="fillExampleSolution()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
                             Ukázat správné řešení
                         </button>
-                        <button onclick="resetCurrentExample()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                        <button type="button" onclick="resetCurrentExample()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
                             Vymazat pole
                         </button>
                     </div>
@@ -144,7 +144,7 @@
 
                     <!-- Tlačítko pro vyhodnocení příkladu -->
                     <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
-                        <button onclick="checkExampleAnswers()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/20 transition flex items-center gap-2">
+                        <button type="button" onclick="checkExampleAnswers()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/20 transition flex items-center gap-2">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                             Zkontrolovat výpočty
                         </button>
@@ -163,7 +163,7 @@
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="table-selector">
                     <!-- Generováno JS -->
                 </div>
-                <button onclick="shuffleAndResetTable()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5">
+                <button type="button" onclick="shuffleAndResetTable()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5">
                     <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                     Zamíchat a začít znovu
                 </button>
@@ -203,7 +203,7 @@
 
                     <!-- Ovládání a kontrola tabulky -->
                     <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
-                        <button onclick="checkTableAnswers()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
+                        <button type="button" onclick="checkTableAnswers()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                             Zkontrolovat zařazení v tabulce
                         </button>
@@ -219,11 +219,11 @@
         <section id="section-theory" class="hidden fade-in">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="theory-filters">
-                    <button onclick="filterTheory('all')" data-th="all" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white transition">Vše (16 otázek)</button>
-                    <button onclick="filterTheory('cv2')" data-th="cv2" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 2: Rozvaha</button>
-                    <button onclick="filterTheory('cv3')" data-th="cv3" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 3: Kapacita</button>
-                    <button onclick="filterTheory('cv4')" data-th="cv4" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 4: Kalkulace</button>
-                    <button onclick="filterTheory('cv5')" data-th="cv5" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 5: Bod zvratu</button>
+                    <button type="button" onclick="filterTheory('all')" data-th="all" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white transition">Vše (11 otázek)</button>
+                    <button type="button" onclick="filterTheory('cv2')" data-th="cv2" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 2: Rozvaha</button>
+                    <button type="button" onclick="filterTheory('cv3')" data-th="cv3" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 3: Kapacita</button>
+                    <button type="button" onclick="filterTheory('cv4')" data-th="cv4" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 4: Kalkulace</button>
+                    <button type="button" onclick="filterTheory('cv5')" data-th="cv5" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 5: Bod zvratu</button>
                 </div>
                 <div class="text-xs text-slate-400">
                     Zkus si odpovědět v hlavě a kliknutím na kartu zkontroluj vzorovou odpověď.
@@ -237,17 +237,17 @@
 
     </main>
 
-    <!-- Modální okno: Tahák a vzorce (Tmavá verze) -->
+    <!-- Modální okno: Tahák a vzorce -->
     <div id="formulas-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden fade-in">
             <div class="px-6 py-4 bg-slate-800/60 border-b border-slate-800 flex items-center justify-between">
                 <h3 class="text-lg font-bold text-white">Přehled vzorců k zápočtu (Cvičení 2–5)</h3>
-                <button onclick="toggleFormulasModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                <button type="button" onclick="toggleFormulasModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
                     ✕
                 </button>
             </div>
             <div class="p-6 overflow-y-auto space-y-6 text-sm text-slate-300">
-                
+
                 <div>
                     <h4 class="font-bold text-indigo-400 uppercase text-xs tracking-wider mb-2">1. Rozvaha a základní kapitál (Cvičení 2)</h4>
                     <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800 space-y-2">
@@ -281,14 +281,14 @@
                     <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800 space-y-2">
                         <p><strong class="text-white">Nákladová funkce:</strong> $C = FC + AVC \cdot q$ &nbsp;|&nbsp; <strong class="text-white">Tržby:</strong> $T = p \cdot q$</p>
                         <p><strong class="text-white">Bod zvratu v kusech ($q_{BZ}$):</strong> $q_{BZ} = \dfrac{FC}{p - AVC}$ &nbsp;|&nbsp; <strong class="text-white">V Kč ($T_{BZ}$):</strong> $T_{BZ} = \dfrac{FC}{1 - \frac{AVC}{p}}$</p>
-                        <p><strong class="text-white">Objem pro požadovaný zisk ($Z$):</strong> $q_Z} = \dfrac{FC + Z}{p - AVC}$</p>
+                        <p><strong class="text-white">Objem pro požadovaný zisk ($Z$):</strong> $q_Z = \dfrac{FC + Z}{p - AVC}$</p>
                         <p><strong class="text-white">Koeficient bezpečnosti ($k_B$):</strong> $k_B = \dfrac{q_s - q_{BZ}}{q_s} = \dfrac{T_s - T_{BZ}}{T_s}$</p>
                     </div>
                 </div>
 
             </div>
             <div class="px-6 py-3.5 bg-slate-800/60 border-t border-slate-800 text-right">
-                <button onclick="toggleFormulasModal()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-500 transition">
+                <button type="button" onclick="toggleFormulasModal()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-500 transition">
                     Zavřít tahák
                 </button>
             </div>
@@ -436,7 +436,7 @@
                         unit: 'ks',
                         answer: 548,
                         tolerance: 1,
-                        steps: 'Na jednom místě se za rok smontuje $\\frac{4\\text{ 160 hod}}{144\\text{ hod/ks}} = 28,888\\text{ ks}$. Celkem za halu: $19 \\times 28,888 = 548,88 \\rightarrow$ <strong>$548\\text{ ks}$</strong> (dle vzorce bez zaokrouhlení míst by to bylo $552\\text{ ks}$).'
+                        steps: 'Na jednom místě se za rok smontuje $\\frac{4\\text{ 160 hod}}{144\\text{ hod/ks}} = 28,888\\text{ ks}$. Celkem za halu: $19 \\times 28,888 = 548,88 \\rightarrow$ <strong>$548\\text{ ks}$</strong>.'
                     }
                 ]
             },
@@ -549,7 +549,7 @@
                         unit: '%',
                         answer: 50,
                         tolerance: 0.1,
-                        steps: '$k_B = \\frac{q_s - q_{BZ}}{q_s} = \\frac{800 - 400}{800} = 0,50 \\rightarrow 50\\,\\%$. (Výroba může klesnout o 50 %, než se podnik dostane do ztráty).'
+                        steps: '$k_B = \\frac{q_s - q_{BZ}}{q_s} = \\frac{800 - 400}{800} = 0,50 \\rightarrow 50\\,\\%$.'
                     },
                     {
                         id: 'e',
@@ -572,7 +572,7 @@
         ];
 
         // =========================================================================
-        // 2. DATA PRO INTERAKTIVNÍ ROZŘAZOVACÍ TABULKY (CVIČENÍ 2, 4, 5)
+        // 2. DATA PRO INTERAKTIVNÍ ROZŘAZOVACÍ TABULKY (BEZ NÁPOVĚD, JEN "VÝROBEK")
         // =========================================================================
         const tablesData = [
             {
@@ -580,102 +580,98 @@
                 shortTitle: '1. Rozvaha (všechny položky & fondy)',
                 badge: 'Cvičení 2 • Úloha 2, 3, 4, 5 & 7',
                 title: 'Kompletní sestavení rozvahy: Majetek, fondy a zdroje financování',
-                instructions: 'Roztřiď úplně všechny položky a fondy vyskytující se ve Cvičení 2 (Úlohy 2–7) do 4 základních částí rozvahy: Stálá aktiva, Oběžná aktiva, Vlastní kapitál a Cizí zdroje.',
+                instructions: 'Roztřiď všechny položky a fondy do 4 základních částí rozvahy: Stálá aktiva, Oběžná aktiva, Vlastní kapitál a Cizí zdroje.',
                 columns: [
-                    { id: 'stala_aktiva', title: 'Stálá aktiva (DM)', subtitle: 'Dlouhodobý majetek (> 1 rok)', color: 'indigo' },
-                    { id: 'obezna_aktiva', title: 'Oběžná aktiva', subtitle: 'Zásoby, pohledávky, fin. majetek', color: 'sky' },
-                    { id: 'vlastni_kapital', title: 'Vlastní kapitál', subtitle: 'ZK, fondy, výsledky hospodaření', color: 'emerald' },
-                    { id: 'cizi_zdroje', title: 'Cizí zdroje', subtitle: 'Rezervy a veškeré závazky', color: 'amber' }
+                    { id: 'stala_aktiva', title: 'Stálá aktiva', subtitle: 'Dlouhodobý majetek' },
+                    { id: 'obezna_aktiva', title: 'Oběžná aktiva', subtitle: 'Krátkodobý a oběžný majetek' },
+                    { id: 'vlastni_kapital', title: 'Vlastní kapitál', subtitle: 'Zdroje vlastníků a zisk' },
+                    { id: 'cizi_zdroje', title: 'Cizí zdroje', subtitle: 'Závazky a rezervy' }
                 ],
                 items: [
-                    // Stálá aktiva (Dlouhodobý majetek)
-                    { id: 'i1', text: 'Dlouhodobý hmotný majetek (pozemky, stavby, auta)', target: 'stala_aktiva' },
-                    { id: 'i2', text: 'Dlouhodobý nehmotný majetek (software, patenty)', target: 'stala_aktiva' },
+                    { id: 'i1', text: 'Dlouhodobý hmotný majetek', target: 'stala_aktiva' },
+                    { id: 'i2', text: 'Dlouhodobý nehmotný majetek', target: 'stala_aktiva' },
                     { id: 'i3', text: 'Dlouhodobý finanční majetek', target: 'stala_aktiva' },
-                    // Oběžná aktiva
-                    { id: 'i4', text: 'Zásoby: Materiál', target: 'obezna_aktiva' },
-                    { id: 'i5', text: 'Zásoby: Výrobky (zásoby vlastní výroby)', target: 'obezna_aktiva' },
-                    { id: 'i6', text: 'Zásoby: Zboží', target: 'obezna_aktiva' },
-                    { id: 'i7', text: 'Krátkodobé pohledávky (za odběrateli aj.)', target: 'obezna_aktiva' },
-                    { id: 'i8', text: 'Dlouhodobé pohledávky (v rozvaze pod oběžnými aktivy)', target: 'obezna_aktiva' },
+                    { id: 'i4', text: 'Materiál', target: 'obezna_aktiva' },
+                    { id: 'i5', text: 'Výrobek', target: 'obezna_aktiva' },
+                    { id: 'i6', text: 'Zboží', target: 'obezna_aktiva' },
+                    { id: 'i7', text: 'Krátkodobé pohledávky', target: 'obezna_aktiva' },
+                    { id: 'i8', text: 'Dlouhodobé pohledávky', target: 'obezna_aktiva' },
                     { id: 'i9', text: 'Krátkodobý finanční majetek', target: 'obezna_aktiva' },
                     { id: 'i10', text: 'Peněžní prostředky v pokladně', target: 'obezna_aktiva' },
                     { id: 'i11', text: 'Peněžní prostředky na bankovních účtech', target: 'obezna_aktiva' },
-                    // Vlastní kapitál (všechny zmíněné fondy a položky z úloh 2-5)
                     { id: 'i12', text: 'Základní kapitál', target: 'vlastni_kapital' },
                     { id: 'i13', text: 'Emisní ážio', target: 'vlastni_kapital' },
-                    { id: 'i14', text: 'Kapitálové fondy (příplatky mimo ZK aj.)', target: 'vlastni_kapital' },
-                    { id: 'i15', text: 'Rezervní fond (zákonný rezervní fond)', target: 'vlastni_kapital' },
+                    { id: 'i14', text: 'Kapitálové fondy', target: 'vlastni_kapital' },
+                    { id: 'i15', text: 'Rezervní fond', target: 'vlastni_kapital' },
                     { id: 'i16', text: 'Ostatní rezervní fondy', target: 'vlastni_kapital' },
-                    { id: 'i17', text: 'Statutární fondy (fondy tvořené ze zisku)', target: 'vlastni_kapital' },
+                    { id: 'i17', text: 'Statutární fondy', target: 'vlastni_kapital' },
                     { id: 'i18', text: 'Nerozdělený zisk minulých let', target: 'vlastni_kapital' },
                     { id: 'i19', text: 'Výsledek hospodaření minulých let', target: 'vlastni_kapital' },
                     { id: 'i20', text: 'Výsledek hospodaření běžného účetního období', target: 'vlastni_kapital' },
-                    // Cizí zdroje (rezervy a všechny závazky z úloh 2-7)
-                    { id: 'i21', text: 'Rezervy (pozor: neplést s rezervním fondem!)', target: 'cizi_zdroje' },
-                    { id: 'i22', text: 'Krátkodobé závazky k dodavatelům (z obchodních vztahů)', target: 'cizi_zdroje' },
+                    { id: 'i21', text: 'Rezervy', target: 'cizi_zdroje' },
+                    { id: 'i22', text: 'Krátkodobé závazky k dodavatelům', target: 'cizi_zdroje' },
                     { id: 'i23', text: 'Dlouhodobé závazky k dodavatelům', target: 'cizi_zdroje' },
-                    { id: 'i24', text: 'Krátkodobé závazky k úvěrovým institucím (bankovní úvěry)', target: 'cizi_zdroje' },
+                    { id: 'i24', text: 'Krátkodobé závazky k úvěrovým institucím', target: 'cizi_zdroje' },
                     { id: 'i25', text: 'Dlouhodobé závazky k úvěrovým institucím', target: 'cizi_zdroje' },
                     { id: 'i26', text: 'Krátkodobé závazky k zaměstnancům', target: 'cizi_zdroje' },
-                    { id: 'i27', text: 'Závazky vůči finančnímu úřadu (daně)', target: 'cizi_zdroje' }
+                    { id: 'i27', text: 'Závazky vůči finančnímu úřadu', target: 'cizi_zdroje' }
                 ]
             },
             {
                 id: 'tbl_zmeny',
                 shortTitle: '2. Všech 16 rozvahových změn (Úloha 6)',
-                badge: 'Cvičení 2 • Úloha 6 (kompletní)',
-                title: 'Všech 16 hospodářských operací z Úlohy 6 (Hranice DHM = 80 tis. Kč)',
-                instructions: 'Přiřaď všech 16 operací ze Cvičení 2 (Úloha 6) ke správnému typu rozvahové změny. Pozor na operaci č. 5 (notebook za 15 tis. Kč je pod hranicí 80 tis. Kč → náklad → snižuje zisk ve vlastním kapitálu, tj. P− a P+!).',
+                badge: 'Cvičení 2 • Úloha 6',
+                title: 'Hospodářské operace a typy rozvahových změn',
+                instructions: 'Přiřaď všech 16 hospodářských operací ke správnému typu rozvahové změny (hranice DHM je 80 tis. Kč).',
                 columns: [
-                    { id: 'a_plus_minus', title: 'A+ / A− (Přesun v aktivech)', subtitle: 'Bilanční suma se nemění', color: 'sky' },
-                    { id: 'p_plus_minus', title: 'P+ / P− (Přesun v pasivech)', subtitle: 'Bilanční suma se nemění', color: 'purple' },
-                    { id: 'a_p_plus', title: 'A+ / P+ (Přírůstek)', subtitle: 'Bilanční suma roste', color: 'emerald' },
-                    { id: 'a_p_minus', title: 'A− / P− (Úbytek)', subtitle: 'Bilanční suma klesá', color: 'rose' }
+                    { id: 'a_plus_minus', title: 'A+ / A−', subtitle: 'Změna v rámci aktiv' },
+                    { id: 'p_plus_minus', title: 'P+ / P−', subtitle: 'Změna v rámci pasiv' },
+                    { id: 'a_p_plus', title: 'A+ / P+', subtitle: 'Přírůstek aktiv a pasiv' },
+                    { id: 'a_p_minus', title: 'A− / P−', subtitle: 'Úbytek aktiv a pasiv' }
                 ],
                 items: [
-                    { id: 'z1', text: '1. Firma přijala půjčku v hotovosti (Pokladna+, Závazky+)', target: 'a_p_plus' },
-                    { id: 'z2', text: '2. Faktura od dodavatele za nakoupené zboží (Zboží+, Závazky+)', target: 'a_p_plus' },
-                    { id: 'z3', text: '3. Firma z BÚ zaplatila dodavateli za zboží (BÚ−, Závazky−)', target: 'a_p_minus' },
-                    { id: 'z4', text: '4. Vzatý úvěr od banky připsán na účet (BÚ+, Úvěry+)', target: 'a_p_plus' },
-                    { id: 'z5', text: '5. *Faktura za notebook za 15 tis. Kč (< 80 tis. → VH−, Závazky+)', target: 'p_plus_minus' },
-                    { id: 'z6', text: '6. Úhrada faktury za notebook z BÚ (BÚ−, Závazky−)', target: 'a_p_minus' },
-                    { id: 'z7', text: '7. Splátka úvěru z BÚ peněžnímu ústavu (BÚ−, Úvěry−)', target: 'a_p_minus' },
-                    { id: 'z8', text: '8. Poskytnutá záloha dodavateli z BÚ na zboží (BÚ−, Zálohy/Pohl.+)', target: 'a_plus_minus' },
-                    { id: 'z9', text: '9. Odběratel zaplatil na BÚ za služby (BÚ+, Pohledávky−)', target: 'a_plus_minus' },
-                    { id: 'z10', text: '10. Nákup pozemku v hotovosti (DHM+, Pokladna−)', target: 'a_plus_minus' },
-                    { id: 'z11', text: '11. Koupě dodávky za 600 tis. Kč na fakturu (DHM+, Závazky+)', target: 'a_p_plus' },
-                    { id: 'z12', text: '12. Použití nerozděl. zisku na zvýšení ZK (ZK+, Nerozděl. zisk−)', target: 'p_plus_minus' },
-                    { id: 'z13', text: '13. *Zvýšení ZK upsáním podílu nového společníka (Pohledávky+, ZK+)', target: 'a_p_plus' },
-                    { id: 'z14', text: '14. *Nový společník uhradil vklad na BÚ (BÚ+, Pohledávky−)', target: 'a_plus_minus' },
-                    { id: 'z15', text: '15. Předpis peněžitého příplatku mimo ZK (Pohledávky+, Kap. fondy+)', target: 'a_p_plus' },
-                    { id: 'z16', text: '16. Přijetí příplatku mimo ZK na bankovní účet (BÚ+, Pohledávky−)', target: 'a_plus_minus' }
+                    { id: 'z1', text: '1. Firma přijala půjčku v hotovosti', target: 'a_p_plus' },
+                    { id: 'z2', text: '2. Faktura od dodavatele za nakoupené zboží', target: 'a_p_plus' },
+                    { id: 'z3', text: '3. Firma z bankovního účtu zaplatila dodavateli za zboží', target: 'a_p_minus' },
+                    { id: 'z4', text: '4. Vzatý úvěr od banky připsán na účet', target: 'a_p_plus' },
+                    { id: 'z5', text: '5. Faktura za notebook za 15 tis. Kč', target: 'p_plus_minus' },
+                    { id: 'z6', text: '6. Úhrada faktury za notebook z bankovního účtu', target: 'a_p_minus' },
+                    { id: 'z7', text: '7. Splátka úvěru z bankovního účtu peněžnímu ústavu', target: 'a_p_minus' },
+                    { id: 'z8', text: '8. Poskytnutá záloha dodavateli z bankovního účtu na zboží', target: 'a_plus_minus' },
+                    { id: 'z9', text: '9. Odběratel zaplatil na bankovní účet za služby', target: 'a_plus_minus' },
+                    { id: 'z10', text: '10. Nákup pozemku v hotovosti', target: 'a_plus_minus' },
+                    { id: 'z11', text: '11. Koupě dodávky za 600 tis. Kč na fakturu', target: 'a_p_plus' },
+                    { id: 'z12', text: '12. Použití nerozděleného zisku na zvýšení základního kapitálu', target: 'p_plus_minus' },
+                    { id: 'z13', text: '13. Zvýšení základního kapitálu upsáním podílu nového společníka', target: 'a_p_plus' },
+                    { id: 'z14', text: '14. Nový společník uhradil vklad na bankovní účet', target: 'a_plus_minus' },
+                    { id: 'z15', text: '15. Předpis peněžitého příplatku mimo základní kapitál', target: 'a_p_plus' },
+                    { id: 'z16', text: '16. Přijetí příplatku mimo základní kapitál na bankovní účet', target: 'a_plus_minus' }
                 ]
             },
             {
                 id: 'tbl_kalkulace',
                 shortTitle: '3. Kalkulační položky (Cv. 4)',
                 badge: 'Cvičení 4 • Kalkulace úplných nákladů',
-                title: 'Členění všech nákladových položek v kalkulačním vzorci',
-                instructions: 'Roztřiď všechny konkrétní příklady nákladů z Cvičení 4 do 4 skupin kalkulačního vzorce: Přímé náklady, Výrobní režie, Správní režie a Odbytová režie.',
+                title: 'Členění nákladových položek v kalkulačním vzorci',
+                instructions: 'Roztřiď nákladové položky do 4 skupin kalkulačního vzorce: Přímé náklady, Výrobní režie, Správní režie a Odbytová režie.',
                 columns: [
-                    { id: 'prime', title: 'Přímé náklady', subtitle: 'Přímý mat., mzdy, ost. přímé N', color: 'emerald' },
-                    { id: 'vyrobni', title: 'Výrobní (provozní) režie', subtitle: 'Nepřímé náklady ve výrobě', color: 'indigo' },
-                    { id: 'spravni', title: 'Správní režie', subtitle: 'Řízení a správa celého podniku', color: 'amber' },
-                    { id: 'odbytova', title: 'Odbytová režie', subtitle: 'Skladování, propagace, expedice', color: 'sky' }
+                    { id: 'prime', title: 'Přímé náklady', subtitle: 'Jednicové náklady' },
+                    { id: 'vyrobni', title: 'Výrobní režie', subtitle: 'Režijní náklady výroby' },
+                    { id: 'spravni', title: 'Správní režie', subtitle: 'Režijní náklady správy' },
+                    { id: 'odbytova', title: 'Odbytová režie', subtitle: 'Režijní náklady odbytu' }
                 ],
                 items: [
-                    { id: 'k1', text: 'Přímý materiál (suroviny, polotovary, pohonné hmoty, obaly)', target: 'prime' },
-                    { id: 'k2', text: 'Přímé mzdy (např. hodinová/úkolová mzda montéra)', target: 'prime' },
-                    { id: 'k3', text: 'Ostatní přímé náklady (ztráty ze zmetků, opotřebené součástky)', target: 'prime' },
+                    { id: 'k1', text: 'Přímý materiál', target: 'prime' },
+                    { id: 'k2', text: 'Přímé mzdy', target: 'prime' },
+                    { id: 'k3', text: 'Ostatní přímé náklady', target: 'prime' },
                     { id: 'k4', text: 'Opravy a udržování přímo přiřaditelné výkonu', target: 'prime' },
                     { id: 'k5', text: 'Mzda vedoucího směny a výrobních mistrů', target: 'vyrobni' },
                     { id: 'k6', text: 'Odpisy výrobních strojů a zařízení', target: 'vyrobni' },
                     { id: 'k7', text: 'Náklady na pravidelné revize a energii ve výrobní hale', target: 'vyrobni' },
                     { id: 'k8', text: 'Mzda účetní a administrativních pracovníků', target: 'spravni' },
-                    { id: 'k9', text: 'Odpisy správních (administrativních) budov', target: 'spravni' },
+                    { id: 'k9', text: 'Odpisy správních budov', target: 'spravni' },
                     { id: 'k10', text: 'Poštovné, telefonní poplatky a kancelářské potřeby', target: 'spravni' },
-                    { id: 'k11', text: 'Náklady na skladování hotových výrobků', target: 'odbytova' },
+                    { id: 'k11', text: 'Náklady na skladování výrobků', target: 'odbytova' },
                     { id: 'k12', text: 'Náklady na propagaci, reklamu a podporu prodeje', target: 'odbytova' },
                     { id: 'k13', text: 'Náklady na prodej a expedici výrobků zákazníkům', target: 'odbytova' }
                 ]
@@ -684,23 +680,23 @@
                 id: 'tbl_fix_var',
                 shortTitle: '4. Fixní vs. Variabilní (Cv. 4 & 5)',
                 badge: 'Cvičení 4 & 5 • Chování nákladů',
-                title: 'Členění nákladů podle závislosti na objemu výroby (Fixní vs. Variabilní)',
-                instructions: 'Roztřiď náklady a ukazatele ze Cvičení 4 a 5 podle toho, zda jde o Fixní náklady, Variabilní náklady, nebo rozdílové ukazatele (Příspěvek na úhradu / Hrubé rozpětí).',
+                title: 'Členění nákladů, ukazatelů a rozvrhových základen',
+                instructions: 'Roztřiď položky do sloupců podle jejich ekonomického charakteru.',
                 columns: [
-                    { id: 'fixni', title: 'Fixní náklady (FC)', subtitle: 'Nemění se s objemem výroby q', color: 'amber' },
-                    { id: 'variabilni', title: 'Variabilní náklady (VC)', subtitle: 'Mění se s objemem výroby q', color: 'indigo' },
-                    { id: 'ukazatele', title: 'Ukazatele neúplných kalkulací', subtitle: 'Rozdíly ceny a nákladů', color: 'emerald' },
-                    { id: 'zakladny', title: 'Rozvrhové základny (Cv. 4)', subtitle: 'Peněžní a naturální základny', color: 'sky' }
+                    { id: 'fixni', title: 'Fixní náklady', subtitle: 'Neměnné v celkové výši' },
+                    { id: 'variabilni', title: 'Variabilní náklady', subtitle: 'Proměnlivé s objemem výroby' },
+                    { id: 'ukazatele', title: 'Rozdílové ukazatele', subtitle: 'Neúplné náklady' },
+                    { id: 'zakladny', title: 'Rozvrhové základny', subtitle: 'Pro rozvrhování režie' }
                 ],
                 items: [
-                    { id: 'fv1', text: 'Nájemné za továrnu (80 000 Kč měsíčně – Úloha 1)', target: 'fixni' },
-                    { id: 'fv2', text: 'Náklady na správu podniku a odbyt (6 mil. Kč/rok – Úloha 1)', target: 'fixni' },
+                    { id: 'fv1', text: 'Nájemné za továrnu', target: 'fixni' },
+                    { id: 'fv2', text: 'Náklady na správu podniku a odbyt', target: 'fixni' },
                     { id: 'fv3', text: 'Časové odpisy budov a strojů', target: 'fixni' },
-                    { id: 'fv4', text: 'Spotřeba materiálu na 1 ks výrobku (60 Kč/ks – Úloha 1)', target: 'variabilni' },
-                    { id: 'fv5', text: 'Manuální práce dělníka na 1 ks (0,5 hod × 100 Kč/hod)', target: 'variabilni' },
-                    { id: 'fv6', text: 'Variabilní výrobní režie (např. technologická elektřina)', target: 'variabilni' },
-                    { id: 'fv7', text: 'Příspěvek na úhradu fixních nákladů a zisku (Cena − VC)', target: 'ukazatele' },
-                    { id: 'fv8', text: 'Hrubé rozpětí (Cena − Přímé náklady)', target: 'ukazatele' },
+                    { id: 'fv4', text: 'Spotřeba materiálu na kus', target: 'variabilni' },
+                    { id: 'fv5', text: 'Manuální práce dělníka na kus', target: 'variabilni' },
+                    { id: 'fv6', text: 'Variabilní výrobní režie', target: 'variabilni' },
+                    { id: 'fv7', text: 'Příspěvek na úhradu fixních nákladů a zisku', target: 'ukazatele' },
+                    { id: 'fv8', text: 'Hrubé rozpětí', target: 'ukazatele' },
                     { id: 'fv9', text: 'Normohodiny, strojové hodiny nebo spotřeba v kWh', target: 'zakladny' },
                     { id: 'fv10', text: 'Přímé mzdy, přímý materiál nebo přímé náklady celkem', target: 'zakladny' }
                 ]
@@ -785,18 +781,22 @@
         let currentMode = 'examples';
         let currentExampleIdx = 0;
         let currentTableIdx = 0;
-        let selectedPoolItem = null; // Pro klikací přiřazování v tabulce (skvělé na mobil i PC)
-        let tablePlacements = {}; // { itemId: columnId }
+        let selectedPoolItem = null;
+        let tablePlacements = {};
 
         function renderMath() {
-            if (typeof renderMathInElement === 'function') {
-                renderMathInElement(document.body, {
-                    delimiters: [
-                        {left: '$$', right: '$$', display: true},
-                        {left: '$', right: '$', display: false}
-                    ],
-                    throwOnError: false
-                });
+            try {
+                if (typeof renderMathInElement === 'function') {
+                    renderMathInElement(document.body, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false}
+                        ],
+                        throwOnError: false
+                    });
+                }
+            } catch (err) {
+                console.error('Chyba při vykreslování matematiky:', err);
             }
         }
 
@@ -876,43 +876,46 @@
         }
 
         function checkExampleAnswers() {
-            const ex = examplesData[currentExampleIdx];
-            let correctCount = 0;
+            try {
+                const ex = examplesData[currentExampleIdx];
+                let correctCount = 0;
 
-            ex.subquestions.forEach(sq => {
-                const inputEl = document.getElementById(`input-${sq.id}`);
-                const boxEl = document.getElementById(`sq-box-${sq.id}`);
-                const fbEl = document.getElementById(`feedback-${sq.id}`);
+                ex.subquestions.forEach(sq => {
+                    const inputEl = document.getElementById(`input-${sq.id}`);
+                    const boxEl = document.getElementById(`sq-box-${sq.id}`);
+                    const fbEl = document.getElementById(`feedback-${sq.id}`);
 
-                // Nahrazení čárky tečkou a odstranění mezer (např. 18 810 000 -> 18810000)
-                const rawVal = inputEl.value.replace(/\s+/g, '').replace(',', '.');
-                const numVal = parseFloat(rawVal);
+                    const rawVal = inputEl.value.replace(/\s+/g, '').replace(',', '.');
+                    const numVal = parseFloat(rawVal);
 
-                fbEl.classList.remove('hidden');
-                boxEl.classList.remove('border-slate-800', 'border-emerald-500/60', 'border-rose-500/60', 'bg-emerald-950/10', 'bg-rose-950/10');
+                    fbEl.classList.remove('hidden');
+                    boxEl.classList.remove('border-slate-800', 'border-emerald-500/60', 'border-rose-500/60', 'bg-emerald-950/10', 'bg-rose-950/10');
 
-                if (!isNaN(numVal) && Math.abs(numVal - sq.answer) <= sq.tolerance) {
-                    correctCount++;
-                    boxEl.classList.add('border-emerald-500/60', 'bg-emerald-950/10');
-                    fbEl.innerHTML = `<span class="text-emerald-400 font-bold">✅ Správně!</span> <span class="text-slate-300">${sq.steps}</span>`;
+                    if (!isNaN(numVal) && Math.abs(numVal - sq.answer) <= sq.tolerance) {
+                        correctCount++;
+                        boxEl.classList.add('border-emerald-500/60', 'bg-emerald-950/10');
+                        fbEl.innerHTML = `<span class="text-emerald-400 font-bold">✅ Správně!</span> <span class="text-slate-300">${sq.steps}</span>`;
+                    } else {
+                        boxEl.classList.add('border-rose-500/60', 'bg-rose-950/10');
+                        const formattedAns = sq.answer.toLocaleString('cs-CZ');
+                        fbEl.innerHTML = `<span class="text-rose-400 font-bold">❌ Správný výsledek je ${formattedAns} ${sq.unit}.</span> <span class="text-slate-300 block mt-1">${sq.steps}</span>`;
+                    }
+                });
+
+                const banner = document.getElementById('ex-score-banner');
+                banner.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-amber-500/20', 'text-amber-300');
+                if (correctCount === ex.subquestions.length) {
+                    banner.classList.add('bg-emerald-500/20', 'text-emerald-300');
+                    banner.textContent = `Perfektní! Všechny kroky (${correctCount} / ${ex.subquestions.length}) jsou správně.`;
                 } else {
-                    boxEl.classList.add('border-rose-500/60', 'bg-rose-950/10');
-                    const formattedAns = sq.answer.toLocaleString('cs-CZ');
-                    fbEl.innerHTML = `<span class="text-rose-400 font-bold">❌ Správný výsledek je ${formattedAns} ${sq.unit}.</span> <span class="text-slate-300 block mt-1">${sq.steps}</span>`;
+                    banner.classList.add('bg-amber-500/20', 'text-amber-300');
+                    banner.textContent = `Výsledek: ${correctCount} z ${ex.subquestions.length} kroků správně. Podívej se na postup výše.`;
                 }
-            });
 
-            const banner = document.getElementById('ex-score-banner');
-            banner.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-amber-500/20', 'text-amber-300');
-            if (correctCount === ex.subquestions.length) {
-                banner.classList.add('bg-emerald-500/20', 'text-emerald-300');
-                banner.textContent = `Perfektní! Všechny kroky (${correctCount} / ${ex.subquestions.length}) jsou správně.`;
-            } else {
-                banner.classList.add('bg-amber-500/20', 'text-amber-300');
-                banner.textContent = `Výsledek: ${correctCount} z ${ex.subquestions.length} kroků správně. Podívej se na postup výše.`;
+                renderMath();
+            } catch (err) {
+                console.error('Chyba při kontrole příkladu:', err);
             }
-
-            renderMath();
         }
 
         function fillExampleSolution() {
@@ -954,7 +957,6 @@
             const tbl = tablesData[currentTableIdx];
             tablePlacements = {};
             selectedPoolItem = null;
-            // Zamíchání pořadí položek v zásobníku
             tbl.items.sort(() => Math.random() - 0.5);
             document.getElementById('tbl-result-banner').classList.add('hidden');
             renderTableWorkspace();
@@ -969,7 +971,6 @@
             const placedCount = Object.keys(tablePlacements).length;
             document.getElementById('tbl-status').textContent = `Rozřazeno: ${placedCount} / ${tbl.items.length}`;
 
-            // Indikátor vybrané položky
             const indicator = document.getElementById('selected-item-indicator');
             if (selectedPoolItem) {
                 const itemObj = tbl.items.find(i => i.id === selectedPoolItem);
@@ -979,7 +980,6 @@
                 indicator.classList.add('hidden');
             }
 
-            // Vykreslení zásobníku (nezařazených položek)
             const poolEl = document.getElementById('tbl-pool');
             poolEl.innerHTML = '';
             const unplacedItems = tbl.items.filter(item => !tablePlacements[item.id]);
@@ -996,13 +996,11 @@
                         : 'px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer transition select-none';
                     chip.textContent = item.text;
 
-                    // Kliknutí pro výběr
                     chip.onclick = () => {
                         selectedPoolItem = (selectedPoolItem === item.id) ? null : item.id;
                         renderTableWorkspace();
                     };
 
-                    // Drag & Drop podpora
                     chip.ondragstart = (e) => {
                         e.dataTransfer.setData('text/plain', item.id);
                         selectedPoolItem = item.id;
@@ -1012,15 +1010,13 @@
                 });
             }
 
-            // Vykreslení sloupců tabulky
             const gridEl = document.getElementById('tbl-columns-grid');
             gridEl.innerHTML = '';
 
             tbl.columns.forEach(col => {
                 const colBox = document.createElement('div');
                 colBox.className = 'rounded-xl bg-slate-950/80 border-2 border-slate-800 hover:border-slate-700 p-4 flex flex-col min-h-[240px] transition cursor-pointer';
-                
-                // Kliknutí na sloupec přiřadí vybranou položku
+
                 colBox.onclick = () => {
                     if (selectedPoolItem) {
                         tablePlacements[selectedPoolItem] = col.id;
@@ -1030,7 +1026,6 @@
                     }
                 };
 
-                // Drag & Drop cíl
                 colBox.ondragover = (e) => {
                     e.preventDefault();
                     colBox.classList.add('border-indigo-500');
@@ -1060,7 +1055,6 @@
 
                 gridEl.appendChild(colBox);
 
-                // Položky zařazené v tomto sloupci
                 const itemsContainer = colBox.querySelector(`#col-items-${col.id}`);
                 const itemsInCol = tbl.items.filter(item => tablePlacements[item.id] === col.id);
 
@@ -1072,7 +1066,6 @@
                         <span>${item.text}</span>
                         <button type="button" title="Vrátit zpět" class="text-slate-500 hover:text-rose-400 font-bold px-1.5 py-0.5 rounded transition">✕</button>
                     `;
-                    // Kliknutí na křížek vrátí položku zpět do zásobníku
                     placedChip.querySelector('button').onclick = (e) => {
                         e.stopPropagation();
                         delete tablePlacements[item.id];
@@ -1138,10 +1131,10 @@
 
             const filtered = cvFilter === 'all' ? theoryData : theoryData.filter(t => t.cv === cvFilter);
 
-            filtered.forEach((item, idx) => {
+            filtered.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-6 flex flex-col justify-between transition cursor-pointer shadow-lg';
-                
+
                 card.innerHTML = `
                     <div>
                         <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">
@@ -1181,14 +1174,12 @@
             renderMath();
         }
 
-        // Modální okno se vzorci
         function toggleFormulasModal() {
             const modal = document.getElementById('formulas-modal');
             modal.classList.toggle('hidden');
             renderMath();
         }
 
-        // Inicializace po načtení
         window.addEventListener('DOMContentLoaded', () => {
             initExamples();
             renderCurrentExample();
