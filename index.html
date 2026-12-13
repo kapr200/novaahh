@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="cs" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trénink na zápočet | Podniková ekonomika 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX pro krásné zobrazení matematických vzorců -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090d16;
+            color: #f1f5f9;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Odstranění šipek u number inputů */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white">
+
+    <!-- Horní lišta -->
+    <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30 shadow-lg shadow-black/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md shadow-indigo-500/20">
+                    PE1
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-white leading-tight">Zápočtový trenažér</h1>
+                    <p class="text-xs text-slate-400">Podniková ekonomika 1 • Cvičení 2–5 (Bez ABCD, reálné výpočty a tabulky)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleFormulasModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-sm transition flex items-center gap-2">
+                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    <span>Tahák & Vzorce</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Hlavní přepínač režimů (Cvičné příklady / Rozřazovací tabulky / Teorie) -->
+        <div class="bg-slate-900 border-t border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar">
+                <button onclick="switchMode('examples')" id="tab-examples" class="mode-tab px-4 py-3 text-sm font-semibold border-b-2 border-indigo-500 text-indigo-400 whitespace-nowrap transition flex items-center gap-2">
+                    <span>🧮 Početní příklady (jako v PDF)</span>
+                </button>
+                <button onclick="switchMode('tables')" id="tab-tables" class="mode-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition flex items-center gap-2">
+                    <span>📊 Rozřazovací tabulky (Rozvaha, Změny, Náklady)</span>
+                </button>
+                <button onclick="switchMode('theory')" id="tab-theory" class="mode-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition flex items-center gap-2">
+                    <span>🧠 Teoretické otázky ze cvičení</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hlavní obsah -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- REŽIM 1: POČETNÍ PŘÍKLADY (VÍCE KROKŮ, VLASTNÍ ZADÁVÁNÍ)   -->
+        <!-- ========================================================= -->
+        <section id="section-examples" class="fade-in">
+            <!-- Výběr příkladu -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="example-selector">
+                    <!-- Generováno JS -->
+                </div>
+                <div class="text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
+                    Tip: Desetinná čísla můžeš psát s čárkou i tečkou.
+                </div>
+            </div>
+
+            <!-- Karta aktuálního příkladu -->
+            <div id="example-card" class="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
+                <div class="px-6 py-4 bg-slate-800/50 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span id="ex-badge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                            Cvičení
+                        </span>
+                        <h2 id="ex-title" class="text-lg sm:text-xl font-bold text-white mt-1.5">Název příkladu</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="fillExampleSolution()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                            Ukázat správné řešení
+                        </button>
+                        <button onclick="resetCurrentExample()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                            Vymazat pole
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Zadání a případná datová tabulka -->
+                    <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-5 text-slate-200 text-sm sm:text-base leading-relaxed space-y-4">
+                        <div id="ex-description"></div>
+                        <div id="ex-data-table" class="overflow-x-auto"></div>
+                    </div>
+
+                    <!-- Jednotlivé podotázky a), b), c)... -->
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Vypočítej jednotlivé kroky:</h3>
+                        <div id="ex-subquestions" class="space-y-4">
+                            <!-- Generováno JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tlačítko pro vyhodnocení příkladu -->
+                    <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                        <button onclick="checkExampleAnswers()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/20 transition flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Zkontrolovat výpočty
+                        </button>
+                        <div id="ex-score-banner" class="hidden text-sm font-semibold px-4 py-2 rounded-xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- REŽIM 2: INTERAKTIVNÍ ROZŘAZOVACÍ TABULKY                   -->
+        <!-- ========================================================= -->
+        <section id="section-tables" class="hidden fade-in">
+            <!-- Výběr typu tabulky -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="table-selector">
+                    <!-- Generováno JS -->
+                </div>
+                <button onclick="shuffleAndResetTable()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Zamíchat a začít znovu
+                </button>
+            </div>
+
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
+                <div class="px-6 py-4 bg-slate-800/50 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span id="tbl-badge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            Cvičení
+                        </span>
+                        <h2 id="tbl-title" class="text-lg sm:text-xl font-bold text-white mt-1.5">Název tabulky</h2>
+                    </div>
+                    <div id="tbl-status" class="text-sm font-medium text-slate-400">
+                        Rozřazeno: 0 / 0
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <p id="tbl-instructions" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+
+                    <!-- Zásobník položek k přiřazení (klikací / přetahovací) -->
+                    <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center justify-between">
+                            <span>Položky k zařazení (klikni na položku a pak na cílový sloupec v tabulce, nebo ji přetáhni):</span>
+                            <span id="selected-item-indicator" class="text-indigo-400 hidden">Vybráno: <strong id="selected-item-name"></strong></span>
+                        </div>
+                        <div id="tbl-pool" class="flex flex-wrap gap-2 min-h-[48px]">
+                            <!-- Generované položky -->
+                        </div>
+                    </div>
+
+                    <!-- Cílová tabulka se sloupci -->
+                    <div id="tbl-columns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Generované sloupce -->
+                    </div>
+
+                    <!-- Ovládání a kontrola tabulky -->
+                    <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                        <button onclick="checkTableAnswers()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Zkontrolovat zařazení v tabulce
+                        </button>
+                        <div id="tbl-result-banner" class="hidden text-sm font-semibold px-4 py-2 rounded-xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- REŽIM 3: TEORETICKÉ OTÁZKY ZE CVIČENÍ (KARTIČKY)          -->
+        <!-- ========================================================= -->
+        <section id="section-theory" class="hidden fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="theory-filters">
+                    <button onclick="filterTheory('all')" data-th="all" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white transition">Vše (16 otázek)</button>
+                    <button onclick="filterTheory('cv2')" data-th="cv2" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 2: Rozvaha</button>
+                    <button onclick="filterTheory('cv3')" data-th="cv3" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 3: Kapacita</button>
+                    <button onclick="filterTheory('cv4')" data-th="cv4" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 4: Kalkulace</button>
+                    <button onclick="filterTheory('cv5')" data-th="cv5" class="th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition">Cvičení 5: Bod zvratu</button>
+                </div>
+                <div class="text-xs text-slate-400">
+                    Zkus si odpovědět v hlavě a kliknutím na kartu zkontroluj vzorovou odpověď.
+                </div>
+            </div>
+
+            <div id="theory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Generováno JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modální okno: Tahák a vzorce (Tmavá verze) -->
+    <div id="formulas-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-slate-800/60 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white">Přehled vzorců k zápočtu (Cvičení 2–5)</h3>
+                <button onclick="toggleFormulasModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                    ✕
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-6 text-sm text-slate-300">
+                
+                <div>
+                    <h4 class="font-bold text-indigo-400 uppercase text-xs tracking-wider mb-2">1. Rozvaha a základní kapitál (Cvičení 2)</h4>
+                    <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800 space-y-2">
+                        <p><strong class="text-white">Bilanční rovnice:</strong> $\text{Aktiva celkem} = \text{Pasiva celkem} \quad (\text{Stálá aktiva} + \text{Oběžná aktiva} = \text{Vlastní kapitál} + \text{Cizí zdroje})$</p>
+                        <p><strong class="text-white">Základní kapitál (ZK):</strong> $\text{Počet akcií} \times \text{Nominální hodnota akcie}$</p>
+                        <p><strong class="text-white">Emisní ážio:</strong> $\text{Počet akcií} \times (\text{Emisní kurz} - \text{Nominální hodnota})$</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-indigo-400 uppercase text-xs tracking-wider mb-2">2. Výrobní kapacita (Cvičení 3)</h4>
+                    <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800 space-y-2">
+                        <p><strong class="text-white">Využitelný časový fond ($T_p$):</strong> $(T_k - k - z) \cdot h \cdot s$ (odečítáme dny klidu a prostoje/opravy)</p>
+                        <p><strong class="text-white">Výrobní kapacita stroje ($q_p$):</strong> $q_p = T_p \cdot V_p = \dfrac{T_p}{t_k}$, kde $t_k$ je kapacitní norma pracnosti</p>
+                        <p><strong class="text-white">Výrobní kapacita plochy ($q_p$):</strong> $q_p = \dfrac{T_p \cdot M}{t_k \cdot m}$, kde $M$ je výrobní plocha a $m$ plocha na 1 ks</p>
+                        <p><strong class="text-white">Koeficienty využití:</strong> $k_c = \dfrac{q_s}{q_p} = k_e \cdot k_i = \left(\dfrac{T_s}{T_p}\right) \cdot \left(\dfrac{V_s}{V_p}\right)$</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-indigo-400 uppercase text-xs tracking-wider mb-2">3. Kalkulace nákladů (Cvičení 4)</h4>
+                    <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800 space-y-2">
+                        <p><strong class="text-white">Rozvrhová sazba (přirážka):</strong> $RS = \dfrac{\text{Nepřímé náklady za období}}{\text{Rozvrhová základna za období}}$</p>
+                        <p><strong class="text-white">Příspěvek na úhradu (na 1 ks):</strong> $p_u = p - AVC$ (cena minus variabilní náklady na kus)</p>
+                        <p><strong class="text-white">Hrubé rozpětí (na 1 ks):</strong> $HR = p - \text{přímé náklady na kus}$</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-indigo-400 uppercase text-xs tracking-wider mb-2">4. Nákladové funkce a Bod zvratu (Cvičení 5)</h4>
+                    <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800 space-y-2">
+                        <p><strong class="text-white">Nákladová funkce:</strong> $C = FC + AVC \cdot q$ &nbsp;|&nbsp; <strong class="text-white">Tržby:</strong> $T = p \cdot q$</p>
+                        <p><strong class="text-white">Bod zvratu v kusech ($q_{BZ}$):</strong> $q_{BZ} = \dfrac{FC}{p - AVC}$ &nbsp;|&nbsp; <strong class="text-white">V Kč ($T_{BZ}$):</strong> $T_{BZ} = \dfrac{FC}{1 - \frac{AVC}{p}}$</p>
+                        <p><strong class="text-white">Objem pro požadovaný zisk ($Z$):</strong> $q_Z} = \dfrac{FC + Z}{p - AVC}$</p>
+                        <p><strong class="text-white">Koeficient bezpečnosti ($k_B$):</strong> $k_B = \dfrac{q_s - q_{BZ}}{q_s} = \dfrac{T_s - T_{BZ}}{T_s}$</p>
+                    </div>
+                </div>
+
+            </div>
+            <div class="px-6 py-3.5 bg-slate-800/60 border-t border-slate-800 text-right">
+                <button onclick="toggleFormulasModal()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-500 transition">
+                    Zavřít tahák
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. DATA PRO POČETNÍ PŘÍKLADY (PŘÍMO ZE CVIČENÍ 2–5, BEZ ABCD)
+        // =========================================================================
+        const examplesData = [
+            {
+                id: 'ex1',
+                shortTitle: 'Cvičení 2: Rozvaha a ZK',
+                badge: 'Cvičení 2 • Úloha 1 & 3',
+                title: 'Základní kapitál, emisní ážio a dopočet rozvahy',
+                description: `
+                    <p><strong>Část 1:</strong> Základní kapitál podniku tvoří $100\\text{ 000}$ akcií, nominální hodnota každé z nich činí $1\\text{ 000 Kč}$. Emisní cena každé akcie je $1\\text{ 150 Kč}$ a tržní cena akcie na burze činí $1\\text{ 200 Kč}$.</p>
+                    <p><strong>Část 2:</strong> Z rozvahy jiného podniku znáte tyto údaje (v tis. Kč): Dlouhodobý majetek $= 10\\text{ 000}$, zásoby $= 500$, pohledávky $= 540$, peněžní prostředky na účtech $= 650$, krátkodobý finanční majetek $= 10$. Vlastní kapitál a cizí zdroje (Pasiva celkem) činí $11\\text{ 760}$ tis. Kč.</p>
+                `,
+                subquestions: [
+                    {
+                        id: 'a',
+                        label: 'a) Určete výši základního kapitálu podniku (v mil. Kč):',
+                        unit: 'mil. Kč',
+                        answer: 100,
+                        tolerance: 0.01,
+                        steps: 'Základní kapitál se vždy oceňuje v nominální hodnotě: $100\\text{ 000 ks} \\times 1\\text{ 000 Kč} = 100\\text{ 000 000 Kč} = 100\\text{ mil. Kč}$.'
+                    },
+                    {
+                        id: 'b',
+                        label: 'b) Určete výši emisního ážia (v mil. Kč):',
+                        unit: 'mil. Kč',
+                        answer: 15,
+                        tolerance: 0.01,
+                        steps: 'Emisní ážio je rozdíl mezi emisním kurzem a nominální hodnotou: $100\\text{ 000 ks} \\times (1\\text{ 150} - 1\\text{ 000}) = 15\\text{ mil. Kč}$. Tržní cena se do rozvahy nepromítá.'
+                    },
+                    {
+                        id: 'c',
+                        label: 'c) Z údajů v Části 2 určete výši peněžních prostředků v pokladně (v tis. Kč):',
+                        unit: 'tis. Kč',
+                        answer: 60,
+                        tolerance: 0.01,
+                        steps: 'Aktiva celkem = Pasiva celkem ($11\\text{ 760}$). Součet známých aktiv je $10\\text{ 000} + 500 + 540 + 650 + 10 = 11\\text{ 700}$. Pokladna $= 11\\text{ 760} - 11\\text{ 700} = 60\\text{ tis. Kč}$.'
+                    }
+                ]
+            },
+            {
+                id: 'ex2',
+                shortTitle: 'Cvičení 3: Výrobní kapacita',
+                badge: 'Cvičení 3 • Příklad 1',
+                title: 'Výrobní kapacita stroje a koeficient využití',
+                description: `
+                    <p>Podnik zamýšlí v následujícím roce vyrobit $3\\text{ 800 ks}$ výrobku A. Na jeden výrobek A je potřeba $1\\text{ 320 kg}$ ($1,32\\text{ t}$) výkovků X. Výkovek X je kován na <strong>1 pracovním stroji</strong>, jehož kapacitní norma výrobnosti činí $2\\text{ t}$ součástky X za hodinu.</p>
+                    <p>Tento stroj je zařazen v dvousměnném provozu $260$ pracovních dnů v roce, délka jedné směny je $8\\text{ hodin}$ a ztráty času na jeho opravu a údržbu činí $5\\,\\%$ z nominálního času.</p>
+                `,
+                subquestions: [
+                    {
+                        id: 'a',
+                        label: 'a) Určete využitelný časový fond stroje ($T_p$):',
+                        unit: 'hod',
+                        answer: 3952,
+                        tolerance: 0.5,
+                        steps: '$T_p = 260\\text{ dnů} \\times 2\\text{ směny} \\times 8\\text{ hod} \\times (1 - 0,05) = 4\\text{ 160} \\times 0,95 = 3\\text{ 952 hod}$.'
+                    },
+                    {
+                        id: 'b',
+                        label: 'b) Určete kapacitní normu pracnosti výroby výkovků ($t_k$):',
+                        unit: 'hod/t',
+                        answer: 0.5,
+                        tolerance: 0.01,
+                        steps: 'Pracnost je převrácená hodnota výrobnosti: $t_k = \\frac{1}{V_p} = \\frac{1}{2\\text{ t/hod}} = 0,5\\text{ hod/t}$.'
+                    },
+                    {
+                        id: 'c',
+                        label: 'c) Určete roční výrobní kapacitu daného stroje ($q_p$):',
+                        unit: 'tun',
+                        answer: 7904,
+                        tolerance: 1,
+                        steps: '$q_p = T_p \\times V_p = 3\\text{ 952 hod} \\times 2\\text{ t/hod} = 7\\text{ 904 t}$.'
+                    },
+                    {
+                        id: 'd',
+                        label: 'd) Určete koeficient plánovaného využití výrobní kapacity ($k_c$ v %):',
+                        unit: '%',
+                        answer: 63.46,
+                        tolerance: 0.2,
+                        steps: 'Plánovaná potřeba výkovků: $3\\text{ 800 ks} \\times 1,32\\text{ t} = 5\\text{ 016 t}$. Koeficient $k_c = \\frac{5\\text{ 016}}{7\\text{ 904}} = 0,6346 \\rightarrow 63,46\\,\\%$.'
+                    },
+                    {
+                        id: 'e',
+                        label: 'e) Jaký minimální počet strojů by firma potřebovala, kdyby chtěla vyrobit $15\\text{ 000 t}$ výkovků X?',
+                        unit: 'strojů',
+                        answer: 2,
+                        tolerance: 0,
+                        steps: '$\\frac{15\\text{ 000 t}}{7\\text{ 904 t/stroj}} = 1,897 \\rightarrow$ zaokrouhlujeme vždy nahoru na celé stroje, tedy <strong>$2$ stroje</strong>.'
+                    }
+                ]
+            },
+            {
+                id: 'ex3',
+                shortTitle: 'Cvičení 3: Montážní plocha',
+                badge: 'Cvičení 3 • Příklad 2',
+                title: 'Výrobní kapacita montážní plochy',
+                description: `
+                    <p>Montážní provoz funguje $260$ pracovních dnů za rok po dvou osmihodinových směnách (bez dalších časových ztrát). Plocha montážního provozu je $4\\text{ 000 m}^2$. Pomocná plocha provozu (na pomocné ploše se NEVYRÁBÍ) představuje $45\\,\\%$ plochy provozu.</p>
+                    <p>Rozměry výrobků jsou $50\\text{ m} \\times 2\\text{ m}$. Celková plocha potřebná pro montáž jednoho výrobku (včetně pracovní zóny) představuje $115\\,\\%$ plochy obsazené výrobkem. Kapacitní norma průběžného času montáže je $9$ pracovních dnů (v obou směnách).</p>
+                `,
+                subquestions: [
+                    {
+                        id: 'a',
+                        label: 'a) Určete využitelný časový fond montážního provozu ($T_p$):',
+                        unit: 'hod',
+                        answer: 4160,
+                        tolerance: 1,
+                        steps: '$T_p = 260\\text{ dnů} \\times 2\\text{ směny} \\times 8\\text{ hod} = 4\\text{ 160 hod}$.'
+                    },
+                    {
+                        id: 'b',
+                        label: 'b) Určete celkovou velikost výrobní plochy ($M$), na které lze montovat:',
+                        unit: 'm²',
+                        answer: 2200,
+                        tolerance: 1,
+                        steps: '$M = 4\\text{ 000} \\times (1 - 0,45) = 2\\text{ 200 m}^2$.'
+                    },
+                    {
+                        id: 'c',
+                        label: 'c) Určete kapacitní normu pracnosti montáže jednoho kusu výrobku ($t_k$):',
+                        unit: 'hod/ks',
+                        answer: 144,
+                        tolerance: 0.5,
+                        steps: '$9\\text{ pracovních dnů} \\times 2\\text{ směny} \\times 8\\text{ hod} = 144\\text{ hod/ks}$.'
+                    },
+                    {
+                        id: 'd',
+                        label: 'd) Kolik výrobků může být montováno současně (celých kusů)?',
+                        unit: 'ks',
+                        answer: 19,
+                        tolerance: 0,
+                        steps: 'Plocha na 1 ks: $m = (50 \\times 2) \\times 1,15 = 115\\text{ m}^2$. Počet ks současně: $\\frac{2\\text{ 200}}{115} = 19,13 \\rightarrow$ celých <strong>$19\\text{ ks}$</strong>.'
+                    },
+                    {
+                        id: 'e',
+                        label: 'e) Určete roční výrobní kapacitu montážního provozu (při uvážení 19 současně montovaných ks):',
+                        unit: 'ks',
+                        answer: 548,
+                        tolerance: 1,
+                        steps: 'Na jednom místě se za rok smontuje $\\frac{4\\text{ 160 hod}}{144\\text{ hod/ks}} = 28,888\\text{ ks}$. Celkem za halu: $19 \\times 28,888 = 548,88 \\rightarrow$ <strong>$548\\text{ ks}$</strong> (dle vzorce bez zaokrouhlení míst by to bylo $552\\text{ ks}$).'
+                    }
+                ]
+            },
+            {
+                id: 'ex4',
+                shortTitle: 'Cvičení 4: Neúplná kalkulace',
+                badge: 'Cvičení 4 • Neúplné náklady (Příklad 1)',
+                title: 'Kalkulace neúplných nákladů (Tlačítkový a dotykový telefon)',
+                description: `
+                    <p>Podnik vyrábí dva druhy mobilních telefonů. K dispozici jsou následující údaje za určité období:</p>
+                `,
+                tableHtml: `
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-slate-400">
+                                <th class="py-2 pr-4">Položka</th>
+                                <th class="py-2 px-4">Tlačítkový telefon</th>
+                                <th class="py-2 px-4">Dotykový telefon</th>
+                                <th class="py-2 pl-4">Celkem za podnik</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-200">
+                            <tr><td class="py-2 pr-4">Objem výroby (ks/rok)</td><td class="py-2 px-4 font-mono">16 000</td><td class="py-2 px-4 font-mono">11 500</td><td class="py-2 pl-4">–</td></tr>
+                            <tr><td class="py-2 pr-4">Prodejní cena (Kč/ks)</td><td class="py-2 px-4 font-mono">800</td><td class="py-2 px-4 font-mono">1 200</td><td class="py-2 pl-4">–</td></tr>
+                            <tr><td class="py-2 pr-4">Přímé náklady (Kč/ks)</td><td class="py-2 px-4 font-mono">350</td><td class="py-2 px-4 font-mono">380</td><td class="py-2 pl-4">–</td></tr>
+                            <tr><td class="py-2 pr-4">Variabilní náklady (Kč/ks)</td><td class="py-2 px-4 font-mono">420</td><td class="py-2 px-4 font-mono">460</td><td class="py-2 pl-4">–</td></tr>
+                            <tr><td class="py-2 pr-4">Fixní náklady (Kč/rok)</td><td class="py-2 px-4">–</td><td class="py-2 px-4">–</td><td class="py-2 pl-4 font-mono">6 800 000</td></tr>
+                        </tbody>
+                    </table>
+                `,
+                subquestions: [
+                    {
+                        id: 'a',
+                        label: 'a) Určete variabilní režii na 1 ks tlačítkového telefonu:',
+                        unit: 'Kč/ks',
+                        answer: 70,
+                        tolerance: 0.1,
+                        steps: 'Variabilní režie = Variabilní náklady – Přímé náklady $= 420 - 350 = 70\\text{ Kč/ks}$ (u dotykového je to $460 - 380 = 80\\text{ Kč/ks}$).'
+                    },
+                    {
+                        id: 'b',
+                        label: 'b) Určete celkové náklady podniku za dané období:',
+                        unit: 'Kč',
+                        answer: 18810000,
+                        tolerance: 100,
+                        steps: 'Variabilní náklady celkem: $(16\\text{ 000} \\times 420) + (11\\text{ 500} \\times 460) = 6\\text{ 720 000} + 5\\text{ 290 000} = 12\\text{ 010 000 Kč}$. Přičteme fixní náklady $6\\text{ 800 000 Kč} \\implies 18\\text{ 810 000 Kč}$.'
+                    },
+                    {
+                        id: 'c',
+                        label: 'c) Určete výši zisku podniku za sledované období:',
+                        unit: 'Kč',
+                        answer: 7790000,
+                        tolerance: 100,
+                        steps: 'Tržby celkem: $(16\\text{ 000} \\times 800) + (11\\text{ 500} \\times 1\\text{ 200}) = 12\\text{ 800 000} + 13\\text{ 800 000} = 26\\text{ 600 000 Kč}$. Zisk $= \\text{Tržby} - \\text{Celkové náklady} = 26\\text{ 600 000} - 18\\text{ 810 000} = 7\\text{ 790 000 Kč}$.'
+                    },
+                    {
+                        id: 'd',
+                        label: 'd) Určete příspěvek na úhradu (na 1 ks) u dotykového telefonu:',
+                        unit: 'Kč/ks',
+                        answer: 740,
+                        tolerance: 0.1,
+                        steps: 'Příspěvek na úhradu $= \\text{Cena} - \\text{Variabilní náklady} = 1\\text{ 200} - 460 = 740\\text{ Kč/ks}$.'
+                    },
+                    {
+                        id: 'e',
+                        label: 'e) Určete hrubé rozpětí (na 1 ks) u dotykového telefonu:',
+                        unit: 'Kč/ks',
+                        answer: 820,
+                        tolerance: 0.1,
+                        steps: 'Hrubé rozpětí $= \\text{Cena} - \\text{Přímé náklady} = 1\\text{ 200} - 380 = 820\\text{ Kč/ks}$.'
+                    }
+                ]
+            },
+            {
+                id: 'ex5',
+                shortTitle: 'Cvičení 5: Bod zvratu',
+                badge: 'Cvičení 5 • Bod zvratu (Příklad 1)',
+                title: 'Analýza bodu zvratu slévárenského závodu',
+                description: `
+                    <p>Čtvrtletní výrobní kapacita slévárenského závodu je $1\\text{ 150 t}$ odlitků. Průměrná prodejní cena $1\\text{ t}$ odlitků je ve výši $11\\text{ 700 Kč}$, fixní náklady za čtvrtletí jsou $1\\text{ 760 000 Kč}$ a variabilní náklady činí $7\\text{ 300 Kč/t}$.</p>
+                `,
+                subquestions: [
+                    {
+                        id: 'a',
+                        label: 'a) Určete příspěvek na úhradu fixních nákladů a tvorbu zisku na 1 tunu:',
+                        unit: 'Kč/t',
+                        answer: 4400,
+                        tolerance: 1,
+                        steps: '$p_u = p - AVC = 11\\text{ 700} - 7\\text{ 300} = 4\\text{ 400 Kč/t}$.'
+                    },
+                    {
+                        id: 'b',
+                        label: 'b) Určete objem výroby odpovídající bodu zvratu ($q_{BZ}$):',
+                        unit: 'tun',
+                        answer: 400,
+                        tolerance: 0.5,
+                        steps: '$q_{BZ} = \\frac{FC}{p - AVC} = \\frac{1\\text{ 760 000}}{4\\text{ 400}} = 400\\text{ tun}$.'
+                    },
+                    {
+                        id: 'c',
+                        label: 'c) Určete kritické využití výrobní kapacity (v %):',
+                        unit: '%',
+                        answer: 34.78,
+                        tolerance: 0.2,
+                        steps: '$k_{krit} = \\frac{q_{BZ}}{q_p} = \\frac{400}{1\\text{ 150}} = 0,3478 \\rightarrow 34,78\\,\\%$.'
+                    },
+                    {
+                        id: 'd',
+                        label: 'd) Určete koeficient bezpečnosti ($k_B$ v %) při výrobě $800\\text{ t}$ odlitků:',
+                        unit: '%',
+                        answer: 50,
+                        tolerance: 0.1,
+                        steps: '$k_B = \\frac{q_s - q_{BZ}}{q_s} = \\frac{800 - 400}{800} = 0,50 \\rightarrow 50\\,\\%$. (Výroba může klesnout o 50 %, než se podnik dostane do ztráty).'
+                    },
+                    {
+                        id: 'e',
+                        label: 'e) Určete objem výroby pro dosažení požadovaného zisku $1\\text{ 320 000 Kč}$:',
+                        unit: 'tun',
+                        answer: 700,
+                        tolerance: 0.5,
+                        steps: '$q_Z = \\frac{FC + Z}{p - AVC} = \\frac{1\\text{ 760 000} + 1\\text{ 320 000}}{4\\text{ 400}} = \\frac{3\\text{ 080 000}}{4\\text{ 400}} = 700\\text{ tun}$.'
+                    },
+                    {
+                        id: 'f',
+                        label: 'f) Určete nejvyšší možný čtvrtletní zisk, kterého může podnik dosáhnout:',
+                        unit: 'Kč',
+                        answer: 3300000,
+                        tolerance: 100,
+                        steps: 'Max. zisku je dosaženo při plném využití kapacity ($1\\text{ 150 t}$): $Z_{max} = (1\\text{ 150} \\times 4\\text{ 400}) - 1\\text{ 760 000} = 5\\text{ 060 000} - 1\\text{ 760 000} = 3\\text{ 300 000 Kč}$.'
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. DATA PRO INTERAKTIVNÍ ROZŘAZOVACÍ TABULKY (CVIČENÍ 2, 4, 5)
+        // =========================================================================
+        const tablesData = [
+            {
+                id: 'tbl_rozvaha',
+                shortTitle: '1. Rozvaha (všechny položky & fondy)',
+                badge: 'Cvičení 2 • Úloha 2, 3, 4, 5 & 7',
+                title: 'Kompletní sestavení rozvahy: Majetek, fondy a zdroje financování',
+                instructions: 'Roztřiď úplně všechny položky a fondy vyskytující se ve Cvičení 2 (Úlohy 2–7) do 4 základních částí rozvahy: Stálá aktiva, Oběžná aktiva, Vlastní kapitál a Cizí zdroje.',
+                columns: [
+                    { id: 'stala_aktiva', title: 'Stálá aktiva (DM)', subtitle: 'Dlouhodobý majetek (> 1 rok)', color: 'indigo' },
+                    { id: 'obezna_aktiva', title: 'Oběžná aktiva', subtitle: 'Zásoby, pohledávky, fin. majetek', color: 'sky' },
+                    { id: 'vlastni_kapital', title: 'Vlastní kapitál', subtitle: 'ZK, fondy, výsledky hospodaření', color: 'emerald' },
+                    { id: 'cizi_zdroje', title: 'Cizí zdroje', subtitle: 'Rezervy a veškeré závazky', color: 'amber' }
+                ],
+                items: [
+                    // Stálá aktiva (Dlouhodobý majetek)
+                    { id: 'i1', text: 'Dlouhodobý hmotný majetek (pozemky, stavby, auta)', target: 'stala_aktiva' },
+                    { id: 'i2', text: 'Dlouhodobý nehmotný majetek (software, patenty)', target: 'stala_aktiva' },
+                    { id: 'i3', text: 'Dlouhodobý finanční majetek', target: 'stala_aktiva' },
+                    // Oběžná aktiva
+                    { id: 'i4', text: 'Zásoby: Materiál', target: 'obezna_aktiva' },
+                    { id: 'i5', text: 'Zásoby: Výrobky (zásoby vlastní výroby)', target: 'obezna_aktiva' },
+                    { id: 'i6', text: 'Zásoby: Zboží', target: 'obezna_aktiva' },
+                    { id: 'i7', text: 'Krátkodobé pohledávky (za odběrateli aj.)', target: 'obezna_aktiva' },
+                    { id: 'i8', text: 'Dlouhodobé pohledávky (v rozvaze pod oběžnými aktivy)', target: 'obezna_aktiva' },
+                    { id: 'i9', text: 'Krátkodobý finanční majetek', target: 'obezna_aktiva' },
+                    { id: 'i10', text: 'Peněžní prostředky v pokladně', target: 'obezna_aktiva' },
+                    { id: 'i11', text: 'Peněžní prostředky na bankovních účtech', target: 'obezna_aktiva' },
+                    // Vlastní kapitál (všechny zmíněné fondy a položky z úloh 2-5)
+                    { id: 'i12', text: 'Základní kapitál', target: 'vlastni_kapital' },
+                    { id: 'i13', text: 'Emisní ážio', target: 'vlastni_kapital' },
+                    { id: 'i14', text: 'Kapitálové fondy (příplatky mimo ZK aj.)', target: 'vlastni_kapital' },
+                    { id: 'i15', text: 'Rezervní fond (zákonný rezervní fond)', target: 'vlastni_kapital' },
+                    { id: 'i16', text: 'Ostatní rezervní fondy', target: 'vlastni_kapital' },
+                    { id: 'i17', text: 'Statutární fondy (fondy tvořené ze zisku)', target: 'vlastni_kapital' },
+                    { id: 'i18', text: 'Nerozdělený zisk minulých let', target: 'vlastni_kapital' },
+                    { id: 'i19', text: 'Výsledek hospodaření minulých let', target: 'vlastni_kapital' },
+                    { id: 'i20', text: 'Výsledek hospodaření běžného účetního období', target: 'vlastni_kapital' },
+                    // Cizí zdroje (rezervy a všechny závazky z úloh 2-7)
+                    { id: 'i21', text: 'Rezervy (pozor: neplést s rezervním fondem!)', target: 'cizi_zdroje' },
+                    { id: 'i22', text: 'Krátkodobé závazky k dodavatelům (z obchodních vztahů)', target: 'cizi_zdroje' },
+                    { id: 'i23', text: 'Dlouhodobé závazky k dodavatelům', target: 'cizi_zdroje' },
+                    { id: 'i24', text: 'Krátkodobé závazky k úvěrovým institucím (bankovní úvěry)', target: 'cizi_zdroje' },
+                    { id: 'i25', text: 'Dlouhodobé závazky k úvěrovým institucím', target: 'cizi_zdroje' },
+                    { id: 'i26', text: 'Krátkodobé závazky k zaměstnancům', target: 'cizi_zdroje' },
+                    { id: 'i27', text: 'Závazky vůči finančnímu úřadu (daně)', target: 'cizi_zdroje' }
+                ]
+            },
+            {
+                id: 'tbl_zmeny',
+                shortTitle: '2. Všech 16 rozvahových změn (Úloha 6)',
+                badge: 'Cvičení 2 • Úloha 6 (kompletní)',
+                title: 'Všech 16 hospodářských operací z Úlohy 6 (Hranice DHM = 80 tis. Kč)',
+                instructions: 'Přiřaď všech 16 operací ze Cvičení 2 (Úloha 6) ke správnému typu rozvahové změny. Pozor na operaci č. 5 (notebook za 15 tis. Kč je pod hranicí 80 tis. Kč → náklad → snižuje zisk ve vlastním kapitálu, tj. P− a P+!).',
+                columns: [
+                    { id: 'a_plus_minus', title: 'A+ / A− (Přesun v aktivech)', subtitle: 'Bilanční suma se nemění', color: 'sky' },
+                    { id: 'p_plus_minus', title: 'P+ / P− (Přesun v pasivech)', subtitle: 'Bilanční suma se nemění', color: 'purple' },
+                    { id: 'a_p_plus', title: 'A+ / P+ (Přírůstek)', subtitle: 'Bilanční suma roste', color: 'emerald' },
+                    { id: 'a_p_minus', title: 'A− / P− (Úbytek)', subtitle: 'Bilanční suma klesá', color: 'rose' }
+                ],
+                items: [
+                    { id: 'z1', text: '1. Firma přijala půjčku v hotovosti (Pokladna+, Závazky+)', target: 'a_p_plus' },
+                    { id: 'z2', text: '2. Faktura od dodavatele za nakoupené zboží (Zboží+, Závazky+)', target: 'a_p_plus' },
+                    { id: 'z3', text: '3. Firma z BÚ zaplatila dodavateli za zboží (BÚ−, Závazky−)', target: 'a_p_minus' },
+                    { id: 'z4', text: '4. Vzatý úvěr od banky připsán na účet (BÚ+, Úvěry+)', target: 'a_p_plus' },
+                    { id: 'z5', text: '5. *Faktura za notebook za 15 tis. Kč (< 80 tis. → VH−, Závazky+)', target: 'p_plus_minus' },
+                    { id: 'z6', text: '6. Úhrada faktury za notebook z BÚ (BÚ−, Závazky−)', target: 'a_p_minus' },
+                    { id: 'z7', text: '7. Splátka úvěru z BÚ peněžnímu ústavu (BÚ−, Úvěry−)', target: 'a_p_minus' },
+                    { id: 'z8', text: '8. Poskytnutá záloha dodavateli z BÚ na zboží (BÚ−, Zálohy/Pohl.+)', target: 'a_plus_minus' },
+                    { id: 'z9', text: '9. Odběratel zaplatil na BÚ za služby (BÚ+, Pohledávky−)', target: 'a_plus_minus' },
+                    { id: 'z10', text: '10. Nákup pozemku v hotovosti (DHM+, Pokladna−)', target: 'a_plus_minus' },
+                    { id: 'z11', text: '11. Koupě dodávky za 600 tis. Kč na fakturu (DHM+, Závazky+)', target: 'a_p_plus' },
+                    { id: 'z12', text: '12. Použití nerozděl. zisku na zvýšení ZK (ZK+, Nerozděl. zisk−)', target: 'p_plus_minus' },
+                    { id: 'z13', text: '13. *Zvýšení ZK upsáním podílu nového společníka (Pohledávky+, ZK+)', target: 'a_p_plus' },
+                    { id: 'z14', text: '14. *Nový společník uhradil vklad na BÚ (BÚ+, Pohledávky−)', target: 'a_plus_minus' },
+                    { id: 'z15', text: '15. Předpis peněžitého příplatku mimo ZK (Pohledávky+, Kap. fondy+)', target: 'a_p_plus' },
+                    { id: 'z16', text: '16. Přijetí příplatku mimo ZK na bankovní účet (BÚ+, Pohledávky−)', target: 'a_plus_minus' }
+                ]
+            },
+            {
+                id: 'tbl_kalkulace',
+                shortTitle: '3. Kalkulační položky (Cv. 4)',
+                badge: 'Cvičení 4 • Kalkulace úplných nákladů',
+                title: 'Členění všech nákladových položek v kalkulačním vzorci',
+                instructions: 'Roztřiď všechny konkrétní příklady nákladů z Cvičení 4 do 4 skupin kalkulačního vzorce: Přímé náklady, Výrobní režie, Správní režie a Odbytová režie.',
+                columns: [
+                    { id: 'prime', title: 'Přímé náklady', subtitle: 'Přímý mat., mzdy, ost. přímé N', color: 'emerald' },
+                    { id: 'vyrobni', title: 'Výrobní (provozní) režie', subtitle: 'Nepřímé náklady ve výrobě', color: 'indigo' },
+                    { id: 'spravni', title: 'Správní režie', subtitle: 'Řízení a správa celého podniku', color: 'amber' },
+                    { id: 'odbytova', title: 'Odbytová režie', subtitle: 'Skladování, propagace, expedice', color: 'sky' }
+                ],
+                items: [
+                    { id: 'k1', text: 'Přímý materiál (suroviny, polotovary, pohonné hmoty, obaly)', target: 'prime' },
+                    { id: 'k2', text: 'Přímé mzdy (např. hodinová/úkolová mzda montéra)', target: 'prime' },
+                    { id: 'k3', text: 'Ostatní přímé náklady (ztráty ze zmetků, opotřebené součástky)', target: 'prime' },
+                    { id: 'k4', text: 'Opravy a udržování přímo přiřaditelné výkonu', target: 'prime' },
+                    { id: 'k5', text: 'Mzda vedoucího směny a výrobních mistrů', target: 'vyrobni' },
+                    { id: 'k6', text: 'Odpisy výrobních strojů a zařízení', target: 'vyrobni' },
+                    { id: 'k7', text: 'Náklady na pravidelné revize a energii ve výrobní hale', target: 'vyrobni' },
+                    { id: 'k8', text: 'Mzda účetní a administrativních pracovníků', target: 'spravni' },
+                    { id: 'k9', text: 'Odpisy správních (administrativních) budov', target: 'spravni' },
+                    { id: 'k10', text: 'Poštovné, telefonní poplatky a kancelářské potřeby', target: 'spravni' },
+                    { id: 'k11', text: 'Náklady na skladování hotových výrobků', target: 'odbytova' },
+                    { id: 'k12', text: 'Náklady na propagaci, reklamu a podporu prodeje', target: 'odbytova' },
+                    { id: 'k13', text: 'Náklady na prodej a expedici výrobků zákazníkům', target: 'odbytova' }
+                ]
+            },
+            {
+                id: 'tbl_fix_var',
+                shortTitle: '4. Fixní vs. Variabilní (Cv. 4 & 5)',
+                badge: 'Cvičení 4 & 5 • Chování nákladů',
+                title: 'Členění nákladů podle závislosti na objemu výroby (Fixní vs. Variabilní)',
+                instructions: 'Roztřiď náklady a ukazatele ze Cvičení 4 a 5 podle toho, zda jde o Fixní náklady, Variabilní náklady, nebo rozdílové ukazatele (Příspěvek na úhradu / Hrubé rozpětí).',
+                columns: [
+                    { id: 'fixni', title: 'Fixní náklady (FC)', subtitle: 'Nemění se s objemem výroby q', color: 'amber' },
+                    { id: 'variabilni', title: 'Variabilní náklady (VC)', subtitle: 'Mění se s objemem výroby q', color: 'indigo' },
+                    { id: 'ukazatele', title: 'Ukazatele neúplných kalkulací', subtitle: 'Rozdíly ceny a nákladů', color: 'emerald' },
+                    { id: 'zakladny', title: 'Rozvrhové základny (Cv. 4)', subtitle: 'Peněžní a naturální základny', color: 'sky' }
+                ],
+                items: [
+                    { id: 'fv1', text: 'Nájemné za továrnu (80 000 Kč měsíčně – Úloha 1)', target: 'fixni' },
+                    { id: 'fv2', text: 'Náklady na správu podniku a odbyt (6 mil. Kč/rok – Úloha 1)', target: 'fixni' },
+                    { id: 'fv3', text: 'Časové odpisy budov a strojů', target: 'fixni' },
+                    { id: 'fv4', text: 'Spotřeba materiálu na 1 ks výrobku (60 Kč/ks – Úloha 1)', target: 'variabilni' },
+                    { id: 'fv5', text: 'Manuální práce dělníka na 1 ks (0,5 hod × 100 Kč/hod)', target: 'variabilni' },
+                    { id: 'fv6', text: 'Variabilní výrobní režie (např. technologická elektřina)', target: 'variabilni' },
+                    { id: 'fv7', text: 'Příspěvek na úhradu fixních nákladů a zisku (Cena − VC)', target: 'ukazatele' },
+                    { id: 'fv8', text: 'Hrubé rozpětí (Cena − Přímé náklady)', target: 'ukazatele' },
+                    { id: 'fv9', text: 'Normohodiny, strojové hodiny nebo spotřeba v kWh', target: 'zakladny' },
+                    { id: 'fv10', text: 'Přímé mzdy, přímý materiál nebo přímé náklady celkem', target: 'zakladny' }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 3. DATA PRO TEORETICKÉ OTÁZKY ZE CVIČENÍ 2–5
+        // =========================================================================
+        const theoryData = [
+            {
+                cv: 'cv2',
+                badge: 'Cvičení 2 • Otázka 1 & 2',
+                q: 'Co je to rozvaha a jaké další účetní výkazy existují?',
+                a: '<strong>Rozvaha (bilance)</strong> je účetní výkaz, který podává přehled o majetku podniku (aktivech) a zdrojích jeho financování (pasivech) k určitému okamžiku (rozvahovému dni).<br><br><strong>Další účetní výkazy:</strong> Výkaz zisku a ztráty (výsledovka), Příloha v účetní závěrce, Přehled o peněžních tocích (Cash Flow) a Přehled o změnách vlastního kapitálu.'
+            },
+            {
+                cv: 'cv2',
+                badge: 'Cvičení 2 • Otázka 3 & 4',
+                q: 'Co jsou aktiva a pasiva a jaký mají pro podnik význam?',
+                a: '<strong>Aktiva</strong> představují hospodářské prostředky (majetek), které podnik vlastní nebo kontroluje a které mu v budoucnu přinesou ekonomický užitek. Člení se na stálá a oběžná.<br><br><strong>Pasiva</strong> vyjadřují zdroje financování tohoto majetku – tedy odkud podnik vzal peníze na jeho pořízení (vlastní kapitál vs. cizí zdroje).'
+            },
+            {
+                cv: 'cv2',
+                badge: 'Cvičení 2 • Otázka 5',
+                q: 'Co vyjadřuje bilanční rovnice?',
+                a: 'Bilanční rovnice zní: <strong>Aktiva celkem = Pasiva celkem</strong> (Majetek = Vlastní kapitál + Cizí zdroje). Vyjadřuje, že veškerý majetek podniku musí být kryt nějakým zdrojem financování, a proto se obě strany rozvahy musí vždy rovnat.'
+            },
+            {
+                cv: 'cv3',
+                badge: 'Cvičení 3 • Otázka 1',
+                q: 'Co znamená pojem „výrobní kapacita“ a je žádoucí ji využívat na 100 %?',
+                a: '<strong>Výrobní kapacita ($q_p$)</strong> je maximální množství produkce, které lze na daném výrobním zařízení (nebo ploše) vyrobit za určité období za optimálních podmínek.<br><br><strong>Využití na 100 %:</strong> Není vždy žádoucí – podnik potřebuje určitou <em>kapacitní rezervu</em> pro vykrytí výkyvů poptávky, neplánovaných oprav, poruch nebo zavádění inovací.'
+            },
+            {
+                cv: 'cv3',
+                badge: 'Cvičení 3 • Otázka 2',
+                q: 'Co vyjadřuje koeficient využití výrobní kapacity ($k_c$) a jakých hodnot může nabývat?',
+                a: 'Vyjadřuje stupeň využití výrobní kapacity: $k_c = \\frac{q_s}{q_p}$.<br>• $k_c < 1$: kapacita je využita částečně (existuje volná rezerva).<br>• $k_c = 1$: kapacita je plně (100%) využita.<br>• $k_c > 1$: plánovaná/požadovaná výroba překračuje kapacitu (kapacita je nedostatečná, nutno přidat směny či stroje).'
+            },
+            {
+                cv: 'cv3',
+                badge: 'Cvičení 3 • Otázka 3 & 4',
+                q: 'Jaký je vztah mezi výrobností ($V_p$) a pracností ($t_k$)?',
+                a: 'Jsou to vzájemně převrácené ukazatele: $t_k = \\frac{1}{V_p}$.<br>• <strong>Výrobnost:</strong> množství výrobků za jednotku času (např. ks/hod).<br>• <strong>Pracnost:</strong> spotřeba času na výrobu jedné jednotky produkce (např. hod/ks, min/ks). Čím vyšší je produktivita/výrobnost, tím nižší je pracnost.'
+            },
+            {
+                cv: 'cv4',
+                badge: 'Cvičení 4 • Otázka 1 & 2',
+                q: 'Co je to kalkulace nákladů, proč se provádí a co je kalkulační jednice?',
+                a: '<strong>Kalkulace nákladů</strong> je stanovení nebo zjištění nákladů na konkrétní výkon podniku. Slouží ke stanovení ceny, kontrole hospodárnosti, sestavování rozpočtů a hodnocení rentability.<br><br><strong>Kalkulační jednice</strong> je přesně vymezený výkon, na který se náklady počítají (např. 1 ks výrobku, 1 tuna, 1 hodina služby).'
+            },
+            {
+                cv: 'cv4',
+                badge: 'Cvičení 4 • Neúplné náklady',
+                q: 'Jaký je rozdíl mezi hrubým rozpětím a příspěvkem na úhradu?',
+                a: '• <strong>Hrubé rozpětí (kalkulace přímých nákladů):</strong> $\\text{Cena} - \\text{Přímé náklady}$.<br>• <strong>Příspěvek na úhradu fixních nákladů a zisku (kalkulace variabilních nákladů):</strong> $\\text{Cena} - \\text{Variabilní náklady}$.<br>Rozdíl mezi nimi tvoří <em>variabilní režie</em>.'
+            },
+            {
+                cv: 'cv5',
+                badge: 'Cvičení 5 • Otázka 1–4',
+                q: 'Co je nákladová funkce a jak se chovají fixní a variabilní náklady?',
+                a: '<strong>Nákladová funkce ($C = FC + AVC \\cdot q$)</strong> vyjadřuje matematickou závislost celkových nákladů na objemu produkce $q$.<br>• <strong>Fixní náklady ($FC$):</strong> se změnou objemu výroby se v celkové výši nemění (nájem, odpisy, platy THP).<br>• <strong>Variabilní náklady ($VC$):</strong> mění se s objemem výroby (přímý materiál, úkolové mzdy).'
+            },
+            {
+                cv: 'cv5',
+                badge: 'Cvičení 5 • Bod zvratu 1 & 2',
+                q: 'Co vyjadřuje bod zvratu a k čemu analýza bodu zvratu slouží?',
+                a: '<strong>Bod zvratu ($q_{BZ}$)</strong> je takový objem výroby a prodeje, při kterém se celkové tržby rovnají celkovým nákladům ($T = C$), takže podnik dosahuje <strong>nulového zisku ($Z = 0$)</strong>.<br><br>Slouží ke stanovení minimálního objemu prodeje (hranice rentability), cenotvorbě, posouzení rizika (koeficient bezpečnosti) a plánování zisku.'
+            },
+            {
+                cv: 'cv5',
+                badge: 'Cvičení 5 • Bod zvratu 4',
+                q: 'Lze řešit bod zvratu v kusech souhrnně pro podnik, který vyrábí šroubováky a kleště?',
+                a: '<strong>V naturálních jednotkách (kusech) NE</strong>, protože šroubováky a kleště mají různou cenu i náklady a nelze je sčítat dohromady.<br><br>V takovém případě se počítá <strong>víceproduktový bod zvratu v peněžním vyjádření (v Kč tržeb)</strong> pomocí globální nákladové funkce při předpokladu neměnné sortimentní skladby.'
+            }
+        ];
+
+        // =========================================================================
+        // STAV APLIKACE A LOGIKA PŘEPÍNÁNÍ REŽIMŮ
+        // =========================================================================
+        let currentMode = 'examples';
+        let currentExampleIdx = 0;
+        let currentTableIdx = 0;
+        let selectedPoolItem = null; // Pro klikací přiřazování v tabulce (skvělé na mobil i PC)
+        let tablePlacements = {}; // { itemId: columnId }
+
+        function renderMath() {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            ['examples', 'tables', 'theory'].forEach(m => {
+                const sec = document.getElementById(`section-${m}`);
+                const tab = document.getElementById(`tab-${m}`);
+                if (m === mode) {
+                    sec.classList.remove('hidden');
+                    tab.className = 'mode-tab px-4 py-3 text-sm font-semibold border-b-2 border-indigo-500 text-indigo-400 whitespace-nowrap transition flex items-center gap-2';
+                } else {
+                    sec.classList.add('hidden');
+                    tab.className = 'mode-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition flex items-center gap-2';
+                }
+            });
+            renderMath();
+        }
+
+        // =========================================================================
+        // LOGIKA PRO REŽIM 1: POČETNÍ PŘÍKLADY
+        // =========================================================================
+        function initExamples() {
+            const selector = document.getElementById('example-selector');
+            selector.innerHTML = '';
+            examplesData.forEach((ex, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = ex.shortTitle;
+                btn.className = idx === currentExampleIdx
+                    ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-md shadow-indigo-600/20 whitespace-nowrap transition'
+                    : 'px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 whitespace-nowrap transition';
+                btn.onclick = () => {
+                    currentExampleIdx = idx;
+                    initExamples();
+                    renderCurrentExample();
+                };
+                selector.appendChild(btn);
+            });
+        }
+
+        function renderCurrentExample() {
+            const ex = examplesData[currentExampleIdx];
+            document.getElementById('ex-badge').textContent = ex.badge;
+            document.getElementById('ex-title').textContent = ex.title;
+            document.getElementById('ex-description').innerHTML = ex.description;
+            document.getElementById('ex-data-table').innerHTML = ex.tableHtml || '';
+
+            const banner = document.getElementById('ex-score-banner');
+            banner.classList.add('hidden');
+
+            const container = document.getElementById('ex-subquestions');
+            container.innerHTML = '';
+
+            ex.subquestions.forEach(sq => {
+                const row = document.createElement('div');
+                row.className = 'p-4 rounded-xl bg-slate-950/50 border border-slate-800 transition';
+                row.id = `sq-box-${sq.id}`;
+
+                row.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <label for="input-${sq.id}" class="text-sm sm:text-base font-medium text-slate-200 flex-1">
+                            ${sq.label}
+                        </label>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <input type="text" inputmode="decimal" id="input-${sq.id}" placeholder="Zadej výsledek..."
+                                class="w-40 sm:w-44 px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition">
+                            <span class="text-xs font-semibold text-slate-400 w-14">${sq.unit}</span>
+                        </div>
+                    </div>
+                    <div id="feedback-${sq.id}" class="hidden mt-3 pt-3 border-t border-slate-800/80 text-xs sm:text-sm leading-relaxed"></div>
+                `;
+                container.appendChild(row);
+            });
+
+            renderMath();
+        }
+
+        function checkExampleAnswers() {
+            const ex = examplesData[currentExampleIdx];
+            let correctCount = 0;
+
+            ex.subquestions.forEach(sq => {
+                const inputEl = document.getElementById(`input-${sq.id}`);
+                const boxEl = document.getElementById(`sq-box-${sq.id}`);
+                const fbEl = document.getElementById(`feedback-${sq.id}`);
+
+                // Nahrazení čárky tečkou a odstranění mezer (např. 18 810 000 -> 18810000)
+                const rawVal = inputEl.value.replace(/\s+/g, '').replace(',', '.');
+                const numVal = parseFloat(rawVal);
+
+                fbEl.classList.remove('hidden');
+                boxEl.classList.remove('border-slate-800', 'border-emerald-500/60', 'border-rose-500/60', 'bg-emerald-950/10', 'bg-rose-950/10');
+
+                if (!isNaN(numVal) && Math.abs(numVal - sq.answer) <= sq.tolerance) {
+                    correctCount++;
+                    boxEl.classList.add('border-emerald-500/60', 'bg-emerald-950/10');
+                    fbEl.innerHTML = `<span class="text-emerald-400 font-bold">✅ Správně!</span> <span class="text-slate-300">${sq.steps}</span>`;
+                } else {
+                    boxEl.classList.add('border-rose-500/60', 'bg-rose-950/10');
+                    const formattedAns = sq.answer.toLocaleString('cs-CZ');
+                    fbEl.innerHTML = `<span class="text-rose-400 font-bold">❌ Správný výsledek je ${formattedAns} ${sq.unit}.</span> <span class="text-slate-300 block mt-1">${sq.steps}</span>`;
+                }
+            });
+
+            const banner = document.getElementById('ex-score-banner');
+            banner.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-amber-500/20', 'text-amber-300');
+            if (correctCount === ex.subquestions.length) {
+                banner.classList.add('bg-emerald-500/20', 'text-emerald-300');
+                banner.textContent = `Perfektní! Všechny kroky (${correctCount} / ${ex.subquestions.length}) jsou správně.`;
+            } else {
+                banner.classList.add('bg-amber-500/20', 'text-amber-300');
+                banner.textContent = `Výsledek: ${correctCount} z ${ex.subquestions.length} kroků správně. Podívej se na postup výše.`;
+            }
+
+            renderMath();
+        }
+
+        function fillExampleSolution() {
+            const ex = examplesData[currentExampleIdx];
+            ex.subquestions.forEach(sq => {
+                const inputEl = document.getElementById(`input-${sq.id}`);
+                inputEl.value = sq.answer.toString().replace('.', ',');
+            });
+            checkExampleAnswers();
+        }
+
+        function resetCurrentExample() {
+            renderCurrentExample();
+        }
+
+        // =========================================================================
+        // LOGIKA PRO REŽIM 2: INTERAKTIVNÍ ROZŘAZOVACÍ TABULKY
+        // =========================================================================
+        function initTables() {
+            const selector = document.getElementById('table-selector');
+            selector.innerHTML = '';
+            tablesData.forEach((tbl, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = tbl.shortTitle;
+                btn.className = idx === currentTableIdx
+                    ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white shadow-md shadow-emerald-600/20 whitespace-nowrap transition'
+                    : 'px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 whitespace-nowrap transition';
+                btn.onclick = () => {
+                    currentTableIdx = idx;
+                    initTables();
+                    shuffleAndResetTable();
+                };
+                selector.appendChild(btn);
+            });
+        }
+
+        function shuffleAndResetTable() {
+            const tbl = tablesData[currentTableIdx];
+            tablePlacements = {};
+            selectedPoolItem = null;
+            // Zamíchání pořadí položek v zásobníku
+            tbl.items.sort(() => Math.random() - 0.5);
+            document.getElementById('tbl-result-banner').classList.add('hidden');
+            renderTableWorkspace();
+        }
+
+        function renderTableWorkspace() {
+            const tbl = tablesData[currentTableIdx];
+            document.getElementById('tbl-badge').textContent = tbl.badge;
+            document.getElementById('tbl-title').textContent = tbl.title;
+            document.getElementById('tbl-instructions').textContent = tbl.instructions;
+
+            const placedCount = Object.keys(tablePlacements).length;
+            document.getElementById('tbl-status').textContent = `Rozřazeno: ${placedCount} / ${tbl.items.length}`;
+
+            // Indikátor vybrané položky
+            const indicator = document.getElementById('selected-item-indicator');
+            if (selectedPoolItem) {
+                const itemObj = tbl.items.find(i => i.id === selectedPoolItem);
+                indicator.classList.remove('hidden');
+                document.getElementById('selected-item-name').textContent = itemObj ? itemObj.text : '';
+            } else {
+                indicator.classList.add('hidden');
+            }
+
+            // Vykreslení zásobníku (nezařazených položek)
+            const poolEl = document.getElementById('tbl-pool');
+            poolEl.innerHTML = '';
+            const unplacedItems = tbl.items.filter(item => !tablePlacements[item.id]);
+
+            if (unplacedItems.length === 0) {
+                poolEl.innerHTML = `<span class="text-xs text-slate-500 italic py-2">Všechny položky jsou zařazeny v tabulce. Můžeš zkontrolovat výsledek!</span>`;
+            } else {
+                unplacedItems.forEach(item => {
+                    const chip = document.createElement('div');
+                    chip.draggable = true;
+                    const isSelected = selectedPoolItem === item.id;
+                    chip.className = isSelected
+                        ? 'px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white border border-indigo-400 cursor-pointer shadow-md transition select-none'
+                        : 'px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer transition select-none';
+                    chip.textContent = item.text;
+
+                    // Kliknutí pro výběr
+                    chip.onclick = () => {
+                        selectedPoolItem = (selectedPoolItem === item.id) ? null : item.id;
+                        renderTableWorkspace();
+                    };
+
+                    // Drag & Drop podpora
+                    chip.ondragstart = (e) => {
+                        e.dataTransfer.setData('text/plain', item.id);
+                        selectedPoolItem = item.id;
+                    };
+
+                    poolEl.appendChild(chip);
+                });
+            }
+
+            // Vykreslení sloupců tabulky
+            const gridEl = document.getElementById('tbl-columns-grid');
+            gridEl.innerHTML = '';
+
+            tbl.columns.forEach(col => {
+                const colBox = document.createElement('div');
+                colBox.className = 'rounded-xl bg-slate-950/80 border-2 border-slate-800 hover:border-slate-700 p-4 flex flex-col min-h-[240px] transition cursor-pointer';
+                
+                // Kliknutí na sloupec přiřadí vybranou položku
+                colBox.onclick = () => {
+                    if (selectedPoolItem) {
+                        tablePlacements[selectedPoolItem] = col.id;
+                        selectedPoolItem = null;
+                        document.getElementById('tbl-result-banner').classList.add('hidden');
+                        renderTableWorkspace();
+                    }
+                };
+
+                // Drag & Drop cíl
+                colBox.ondragover = (e) => {
+                    e.preventDefault();
+                    colBox.classList.add('border-indigo-500');
+                };
+                colBox.ondragleave = () => {
+                    colBox.classList.remove('border-indigo-500');
+                };
+                colBox.ondrop = (e) => {
+                    e.preventDefault();
+                    colBox.classList.remove('border-indigo-500');
+                    const itemId = e.dataTransfer.getData('text/plain');
+                    if (itemId) {
+                        tablePlacements[itemId] = col.id;
+                        selectedPoolItem = null;
+                        document.getElementById('tbl-result-banner').classList.add('hidden');
+                        renderTableWorkspace();
+                    }
+                };
+
+                colBox.innerHTML = `
+                    <div class="pb-3 mb-3 border-b border-slate-800">
+                        <h3 class="font-bold text-white text-sm sm:text-base">${col.title}</h3>
+                        <p class="text-xs text-slate-400">${col.subtitle}</p>
+                    </div>
+                    <div class="space-y-2 flex-1" id="col-items-${col.id}"></div>
+                `;
+
+                gridEl.appendChild(colBox);
+
+                // Položky zařazené v tomto sloupci
+                const itemsContainer = colBox.querySelector(`#col-items-${col.id}`);
+                const itemsInCol = tbl.items.filter(item => tablePlacements[item.id] === col.id);
+
+                itemsInCol.forEach(item => {
+                    const placedChip = document.createElement('div');
+                    placedChip.id = `placed-${item.id}`;
+                    placedChip.className = 'p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm flex items-center justify-between gap-2 group';
+                    placedChip.innerHTML = `
+                        <span>${item.text}</span>
+                        <button type="button" title="Vrátit zpět" class="text-slate-500 hover:text-rose-400 font-bold px-1.5 py-0.5 rounded transition">✕</button>
+                    `;
+                    // Kliknutí na křížek vrátí položku zpět do zásobníku
+                    placedChip.querySelector('button').onclick = (e) => {
+                        e.stopPropagation();
+                        delete tablePlacements[item.id];
+                        document.getElementById('tbl-result-banner').classList.add('hidden');
+                        renderTableWorkspace();
+                    };
+                    itemsContainer.appendChild(placedChip);
+                });
+            });
+        }
+
+        function checkTableAnswers() {
+            const tbl = tablesData[currentTableIdx];
+            let correct = 0;
+            let placed = 0;
+
+            tbl.items.forEach(item => {
+                const assignedCol = tablePlacements[item.id];
+                if (assignedCol) {
+                    placed++;
+                    const el = document.getElementById(`placed-${item.id}`);
+                    if (el) {
+                        el.classList.remove('border-slate-700', 'border-emerald-500', 'bg-emerald-950/30', 'border-rose-500', 'bg-rose-950/30');
+                        if (assignedCol === item.target) {
+                            correct++;
+                            el.classList.add('border-emerald-500', 'bg-emerald-950/30');
+                        } else {
+                            el.classList.add('border-rose-500', 'bg-rose-950/30');
+                        }
+                    }
+                }
+            });
+
+            const banner = document.getElementById('tbl-result-banner');
+            banner.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-amber-500/20', 'text-amber-300');
+
+            if (placed < tbl.items.length) {
+                banner.classList.add('bg-amber-500/20', 'text-amber-300');
+                banner.textContent = `Zatím jsi zařadil ${placed} z ${tbl.items.length} položek (${correct} správně). Doplň zbytek!`;
+            } else if (correct === tbl.items.length) {
+                banner.classList.add('bg-emerald-500/20', 'text-emerald-300');
+                banner.textContent = `Výborně! Všech ${tbl.items.length} položek v tabulce je zařazeno naprosto správně!`;
+            } else {
+                banner.classList.add('bg-amber-500/20', 'text-amber-300');
+                banner.textContent = `Správně máš ${correct} z ${tbl.items.length} položek. Červeně označené položky patří do jiného sloupce (klikni na ✕ a přesuň je).`;
+            }
+        }
+
+        // =========================================================================
+        // LOGIKA PRO REŽIM 3: TEORETICKÉ KARTIČKY
+        // =========================================================================
+        function filterTheory(cvFilter) {
+            document.querySelectorAll('.th-filter-btn').forEach(btn => {
+                if (btn.dataset.th === cvFilter) {
+                    btn.className = 'th-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white transition';
+                } else {
+                    btn.className = 'th-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition';
+                }
+            });
+
+            const grid = document.getElementById('theory-grid');
+            grid.innerHTML = '';
+
+            const filtered = cvFilter === 'all' ? theoryData : theoryData.filter(t => t.cv === cvFilter);
+
+            filtered.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-6 flex flex-col justify-between transition cursor-pointer shadow-lg';
+                
+                card.innerHTML = `
+                    <div>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">
+                            ${item.badge}
+                        </span>
+                        <h3 class="text-base sm:text-lg font-bold text-white mt-3 mb-4 leading-snug">
+                            ${item.q}
+                        </h3>
+                    </div>
+                    <div>
+                        <div class="answer-content hidden pt-4 border-t border-slate-800 text-sm text-slate-300 leading-relaxed">
+                            ${item.a}
+                        </div>
+                        <button type="button" class="toggle-ans-btn mt-2 text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
+                            <span>👁️ Zobrazit odpověď</span>
+                        </button>
+                    </div>
+                `;
+
+                card.onclick = () => {
+                    const ansEl = card.querySelector('.answer-content');
+                    const btnEl = card.querySelector('.toggle-ans-btn');
+                    const isHidden = ansEl.classList.contains('hidden');
+                    if (isHidden) {
+                        ansEl.classList.remove('hidden');
+                        btnEl.innerHTML = '<span>🙈 Skrýt odpověď</span>';
+                        renderMath();
+                    } else {
+                        ansEl.classList.add('hidden');
+                        btnEl.innerHTML = '<span>👁️ Zobrazit odpověď</span>';
+                    }
+                };
+
+                grid.appendChild(card);
+            });
+
+            renderMath();
+        }
+
+        // Modální okno se vzorci
+        function toggleFormulasModal() {
+            const modal = document.getElementById('formulas-modal');
+            modal.classList.toggle('hidden');
+            renderMath();
+        }
+
+        // Inicializace po načtení
+        window.addEventListener('DOMContentLoaded', () => {
+            initExamples();
+            renderCurrentExample();
+            initTables();
+            shuffleAndResetTable();
+            filterTheory('all');
+            setTimeout(renderMath, 300);
+        });
+    </script>
+</body>
+</html>
